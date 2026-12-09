@@ -74,7 +74,7 @@ Module._load = function(request) {
     }
     assert.match(await (await fetch(base + '/ontomosaic-doc/')).text(), /Evidence, connected/);
     assert.match(await (await fetch(base + '/ontomosaic-doc/styles.css')).text(), /semantic-preview/);
-    assert.match(await (await fetch(base + '/ontomosaic-enterprise/')).text(), /Connecting Your Business Workflows/);
+    assert.match(await (await fetch(base + '/ontomosaic-enterprise/')).text(), /Induce an enterprise world model/);
     assert.equal(await (await fetch(base + '/analyze/deep-link')).text(), 'doc frontend');
     assert.equal(await (await fetch(base + '/extract/deep-link')).text(), 'db frontend');
     for (const [url, destination] of [

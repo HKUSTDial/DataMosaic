@@ -73,7 +73,7 @@ with sync_playwright() as p:
                 expect(page.locator('#hero-title')).to_contain_text('Evidence, connected.')
                 expect(page.locator('#demo video')).to_be_visible()
             else:
-                expect(page.get_by_role('heading', level=1)).to_have_text('Connecting Your Business Workflows')
+                expect(page.get_by_role('heading', level=1)).to_contain_text('Induce an enterprise world model')
             page.goto(base + '/')
     for index in (0, 2):
         name, href = modules[index]
@@ -86,7 +86,7 @@ with sync_playwright() as p:
                 expect(page.locator('#hero-title')).to_contain_text('Evidence, connected.')
                 expect(page.locator('#framework')).to_be_visible()
             else:
-                expect(page.get_by_role('heading', level=1)).to_have_text('Connecting Your Business Workflows')
+                expect(page.get_by_role('heading', level=1)).to_contain_text('Induce an enterprise world model')
             assert not requests, requests
     page.goto(base + '/ontomosaic-db')
     expect(page.get_by_role('heading', name='Ontology workbench', exact=True)).to_be_visible()

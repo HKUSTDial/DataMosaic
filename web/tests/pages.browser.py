@@ -237,7 +237,7 @@ with tempfile.TemporaryDirectory(prefix='datamosaic-pages-test-') as folder:
                         expect(page.locator('#demo video source')).to_have_attribute('src', 'video.mp4')
                         page.locator('nav .home-key').click()
                     else:
-                        expect(page.get_by_role('heading', level=1)).to_have_text('Connecting Your Business Workflows')
+                        expect(page.get_by_role('heading', level=1)).to_contain_text('Induce an enterprise world model')
                         page.locator('header a[href="../"]').first.click()
                     expect(page).to_have_url(base)
                 for kind, video_name in [('agentic', 'DocMosaic-agentic-product-v2'), ('interactive', 'DocMosaic-interaction-flight-product')]:

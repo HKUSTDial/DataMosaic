@@ -8,3 +8,7 @@
 /web/dist/
 __pycache__/
 *.pyc
+
+# Local design scratch (screenshots, review artifacts)
+/.shots/
+/.work/
