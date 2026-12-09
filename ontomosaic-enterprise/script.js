@@ -1,155 +1,474 @@
 (() => {
   const nav = document.querySelector('.nav');
   const menu = document.querySelector('.menu-toggle');
-  menu?.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+  menu?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menu?.setAttribute('aria-expanded', 'false');
+  }));
 
-  const board = document.querySelector('.workflow-board');
-  if (board) {
-    const lab = document.createElement('div');
-    lab.className = 'process-lab';
-    lab.innerHTML = `
-      <div class="lab-toolbar"><div><span class="lab-kicker">ONTOLOGY COMPILER / LIVE TRACE</span><strong>From workflow language to enterprise ontology.</strong></div><div class="lab-metrics"><span><b>03</b> WORKFLOWS</span><span><b>12</b> SOURCES</span><span class="lab-status"><i></i> SIMULATING</span></div></div>
-      <div class="build-phases" aria-label="Ontology compilation phases"><strong class="phase-heading">ONTOLOGY COMPILATION PIPELINE</strong><div class="phase-track"><span class="phase-input is-done"><b>01</b> COMPILE EACH WORKFLOW</span><i>→</i><button class="phase-button" data-stage="3"><b>02</b> MERGE ALL WORKFLOWS</button><i>→</i><button class="phase-button" data-stage="4"><b>03</b> VALIDATE ONTOLOGY</button><i>→</i><button class="phase-button" data-stage="5"><b>04</b> PUBLISH ONTOLOGY</button></div></div><div class="workflow-overview" aria-label="Input workflows"><span class="input-heading">INPUT WORKFLOWS · 03 SOURCES</span><div class="input-card is-active"><b>INPUT 01</b><span>Invoice approval</span><small>Finance workflow</small><i>queued for compilation</i></div><div class="input-card"><b>INPUT 02</b><span>Vendor onboarding</span><small>Procurement workflow</small><i>queued for compilation</i></div><div class="input-card"><b>INPUT 03</b><span>PO change request</span><small>Operations workflow</small><i>queued for compilation</i></div></div>
-      <div class="trace-scene">
-        <div class="trace-source"><span class="source-kicker">WORKFLOW TASK DESCRIPTION</span><strong class="source-title">Invoice approval</strong><small class="source-subtitle">“An analyst checks the invoice, then routes it to the budget owner.”</small><div class="source-document"><i class="task-line task-line-one">When an invoice arrives, the AP analyst checks the vendor and amount.</i><i class="task-line task-line-two">If the amount exceeds $10,000, the budget owner must approve it before payment.</i><i class="task-line task-line-three">After approval, the invoice is posted to SAP and the requester is notified in Slack.</i><span class="scan-beam"></span></div><div class="extracted"><span>EXTRACTED FROM THIS TASK</span><div class="extract-concepts"><b>vendor</b><b>invoice</b><b>budget owner</b></div><div class="extract-actions"><b>check</b><b>approve</b><b>post</b><b>notify</b></div></div></div>
-        <div class="trace-graph"><div class="graph-heading"><span>ONTOLOGY IN BUILD <em>AUTO-LAYOUT GRAPH · CLICK TO INSPECT</em></span><small class="graph-state">DRAFT / 01</small></div><div class="graph-network"><div class="cy-graph" aria-label="Interactive ontology graph"></div></div><div class="graph-schema"><span>TYPE</span><b class="schema-type">InvoiceApproval</b><span>PROPERTIES</span><b class="schema-properties">amount · status · owner · source</b></div><div class="action-rail"><span>ACTION SET</span><button class="action-one" data-action="check">CHECK</button><button class="action-two" data-action="approve">APPROVE</button><button class="action-three" data-action="post">POST</button><button class="action-four" data-action="notify">NOTIFY</button></div><div class="action-detail"><span class="detail-label">SELECTED ACTION</span><strong class="detail-action">Approve invoice</strong><dl><dt>GUARD</dt><dd class="detail-guard">amount &gt; $10,000 AND vendor.status = active</dd><dt>EFFECT</dt><dd class="detail-effect">invoice.approved = true</dd><dt>WRITES</dt><dd class="detail-writes">Approval → Invoice.approval_status</dd></dl></div></div>
-        <div class="trace-evidence"><span class="evidence-kicker">EVIDENCE REPLAY</span><strong class="evidence-title">Systems and documents</strong><div class="evidence-list"><span><b>SAP</b> invoice.amount</span><span><b>Drive</b> AP-policy.pdf</span><span><b>Slack</b> approval-log</span><span><b>CRM</b> vendor.status</span></div><div class="provenance"><span>PROVENANCE</span><b class="provenance-copy">AP-policy.pdf · §4.2 · budget owner approval</b></div><div class="evidence-result">✓ <span>workflow replay matches</span></div></div>
-      </div>
-      <div class="trace-foot"><span class="trace-step">01 / SCAN WORKFLOW</span><span class="trace-copy">Read the language of work. Extract concepts, actions and their first connections.</span></div>`;
-    board.parentNode.insertBefore(lab, board);
-    board.remove();
-    const inputCards = [...lab.querySelectorAll('.input-card')];
-    const phaseButtons = [...lab.querySelectorAll('.phase-button')];
-    const phaseInput = lab.querySelector('.phase-input');
-    const states = [
-      { title: 'Invoice approval', subtitle: '“An analyst checks the invoice, then routes it to the budget owner.”', task: ['When an invoice arrives, the AP analyst checks the vendor and amount.', 'If the amount exceeds $10,000, the budget owner must approve it before payment.', 'After approval, the invoice is posted to SAP and the requester is notified in Slack.'], concepts: ['vendor', 'invoice', 'budget owner'], actions: ['check', 'approve', 'post', 'notify'], graph: ['VENDOR', 'INVOICE', 'OWNER', 'APPROVAL', 'SAP'], state: 'DRAFT / 01', step: '01 / SCAN WORKFLOW', copy: 'Read the task description. Extract concepts, actions and their first connections.', detail: ['Approve invoice', 'amount > $10,000 AND vendor.status = active', 'invoice.approved = true', 'Approval → Invoice.approval_status'], schema: ['InvoiceApproval', 'amount · status · owner · source'], provenance: 'AP-policy.pdf · §4.2 · budget owner approval' },
-      { title: 'Vendor onboarding', subtitle: '“Procurement collects tax forms, verifies the vendor, then opens an account.”', task: ['Procurement collects a W-9 and bank details from a new vendor.', 'The compliance analyst verifies the tax ID before the vendor is activated.', 'The approved vendor is opened in SAP and shared with the buying team.'], concepts: ['vendor', 'tax form', 'account'], actions: ['collect', 'verify', 'activate', 'share'], graph: ['VENDOR', 'TAX FORM', 'ACCOUNT', 'VERIFY', 'SAP'], state: 'MERGE / 02', step: '02 / SCAN WORKFLOW', copy: 'Scan a second workflow. Shared concepts begin to merge into the same ontology.', detail: ['Activate vendor', 'tax_id present AND bank_account verified', 'vendor.status = active', 'Vendor → Account.vendor_id'], schema: ['VendorOnboarding', 'tax_id · status · account_id'], provenance: 'W-9.pdf · vendor.status · compliance-log' },
-      { title: 'PO change request', subtitle: '“A requester changes the order, the manager reviews it, and finance records the delta.”', task: ['A requester changes the quantity on an open purchase order.', 'The manager reviews the reason and approves the requested delta.', 'Finance records the change and synchronizes the new amount to the ERP.'], concepts: ['requester', 'purchase order', 'delta'], actions: ['change', 'review', 'record', 'sync'], graph: ['REQUESTER', 'PURCHASE ORDER', 'DELTA', 'REVIEW', 'ERP'], state: 'MERGE / 03', step: '03 / MERGE GRAPHS', copy: 'A third workflow adds new edges. Three graphs become one shared action model.', detail: ['Record PO delta', 'manager.approved = true AND order.status = open', 'purchase_order.amount += delta', 'ChangeRequest → PurchaseOrder.amount'], schema: ['POChange', 'delta · approver · timestamp'], provenance: 'ERP.order_log · manager.approved · finance-ledger' },
-      { title: 'Unified workflow graph', subtitle: '“Three workflows now share one graph of objects, actions and writes.”', task: ['Merge invoice, vendor and purchase order into shared identities.', 'Resolve repeated actions into reusable guards and effects.', 'Connect every workflow write to the system of record it updates.'], concepts: ['vendor', 'invoice', 'purchase order', 'owner'], actions: ['merge', 'normalize', 'link', 'write'], graph: ['VENDOR', 'INVOICE', 'ORDER', 'OWNER', 'SYSTEM'], state: 'MERGED / 04', step: '02 / MERGE ALL WORKFLOWS', copy: 'All workflow graphs and action sets are merged into one shared operating model.', detail: ['Normalize shared identity', 'same entity.id AND source.trusted = true', 'vendor.id = canonical_vendor.id', 'Workflow → Shared object'], schema: ['EnterpriseGraph', 'identity · action · system_ref'], provenance: '3 workflows · 12 sources · 31 merged concepts' },
-      { title: 'Replay & debug', subtitle: '“Replay systems and documents to find and repair missing edges.”', task: ['Replay invoice.amount from SAP against the approval policy.', 'Compare vendor.status in CRM with the onboarding decision log.', 'Flag a missing owner edge, repair it, and run the workflow again.'], concepts: ['amount', 'status', 'owner'], actions: ['read', 'compare', 'flag', 'repair'], graph: ['AMOUNT', 'STATUS', 'OWNER', 'POLICY', 'LOG'], state: 'VERIFY / 05', step: '03 / VALIDATE ONTOLOGY', copy: 'Read fields, documents and logs. Re-simulate the workflows until the graph holds.', detail: ['Repair owner edge', 'log.actor = budget_owner AND evidence.confidence > 0.9', 'approval.owner = log.actor', 'Approval → Owner.id'], schema: ['ValidationRun', 'source · actor · confidence'], provenance: 'SAP.invoice.amount · Slack.approval-log · CRM.vendor.status' },
-      { title: 'Enterprise ontology', subtitle: '“A shared layer that every workflow can read from and write back to.”', task: ['Invoice, vendor and purchase order now share stable identities.', 'Actions resolve to reusable policies, owners and system writes.', 'Every new workflow can query the graph and add evidence back to it.'], concepts: ['vendor', 'invoice', 'purchase order', 'owner'], actions: ['query', 'decide', 'write', 'learn'], graph: ['VENDOR', 'INVOICE', 'ORDER', 'OWNER', 'SYSTEM'], state: 'READY / 06', step: '04 / PUBLISH ONTOLOGY', copy: 'The ontology is ready: grounded in evidence, reusable across every workflow.', detail: ['Write shared context', 'evidence.confidence ≥ 0.98 AND source.trusted = true', 'ontology.version = 1.0', 'Workflow → Ontology → System'], schema: ['EnterpriseOntology', 'identity · policy · provenance'], provenance: '3 workflows · 12 sources · 47 validated edges' },
-    ];
-    let stage = 0;
-    let cy = null;
-    const graphEdges = [['n0','n1','requires'],['n0','n2','owned_by'],['n1','n3','subject'],['n2','n3','owner'],['n3','n4','writes_to']];
-    function renderGraph(data) {
-      if (!window.cytoscape) return;
-      const container = lab.querySelector('.cy-graph');
-      const labels = data.graph;
-      const elements = [...labels.map((label, i) => ({ data: { id: `n${i}`, label, kind: i === 3 ? 'decision' : i === 4 ? 'system' : 'object' } })), ...graphEdges.map(([source, target, label], i) => ({ data: { id: `e${i}`, source, target, label } }))];
-      if (cy) cy.destroy();
-      cy = window.cytoscape({ container, elements, layout: { name: 'cose', animate: true, padding: 24, idealEdgeLength: 78, nodeRepulsion: 6500, gravity: 0.5 }, style: [
-        { selector: 'node', style: { 'label': 'data(label)', 'font-family': 'Cascadia Code, Consolas, monospace', 'font-size': 8, 'color': '#c6d9ea', 'text-wrap': 'ellipsis', 'text-max-width': 72, 'text-valign': 'center', 'text-halign': 'center', 'background-color': '#1a3b59', 'border-color': '#668bac', 'border-width': 1, 'shape': 'round-rectangle', 'width': 64, 'height': 28 } },
-        { selector: 'node[kind = "decision"]', style: { 'background-color': '#493b70', 'border-color': '#ae93df', 'color': '#eee7ff' } },
-        { selector: 'node[kind = "system"]', style: { 'background-color': '#194a4a', 'border-color': '#65b9ad', 'color': '#d8fff5' } },
-        { selector: 'edge', style: { 'label': 'data(label)', 'font-family': 'Cascadia Code, Consolas, monospace', 'font-size': 7, 'color': '#91afc9', 'text-background-color': '#102a44', 'text-background-opacity': 1, 'text-background-padding': 2, 'curve-style': 'bezier', 'line-color': '#5f85a5', 'target-arrow-color': '#8ab2c9', 'target-arrow-shape': 'triangle', 'width': 1, 'opacity': .9 } },
-        { selector: 'node.is-selected', style: { 'background-color': '#286b66', 'border-color': '#9bede0', 'color': '#effffc', 'width': 78, 'height': 34, 'font-size': 9, 'border-width': 2 } },
-        { selector: 'edge.is-selected', style: { 'line-color': '#9bede0', 'target-arrow-color': '#9bede0', 'width': 2 } }
-      ] });
-      cy.on('tap', 'node', event => { const node = event.target; showSelection(node.data('label'), nodeMetaFor(node.data('label')), 'SELECTED NODE'); node.addClass('is-selected'); });
-      cy.on('tap', 'edge', event => { const edge = event.target; showSelection(edge.data('label'), [edge.data('label') + ' is satisfied by replay evidence', 'relationship becomes reusable context', edge.data('source') + ' → ' + edge.data('target')], 'SELECTED EDGE'); edge.addClass('is-selected'); });
+  let language = 'en';
+  const hooks = [];
+
+  /* ---------------------------------------------------------- scrollspy */
+  const navLinks = [...document.querySelectorAll('.nav a[data-nav]')];
+  const sections = {
+    story: document.querySelector('#story'),
+    demo: document.querySelector('#demo'),
+    technical: document.querySelector('#technical')
+  };
+  let frame = 0;
+  function updateNav() {
+    frame = 0;
+    const probe = window.scrollY + 140;
+    const demoTop = sections.demo ? sections.demo.getBoundingClientRect().top + window.scrollY : Infinity;
+    const technicalTop = sections.technical ? sections.technical.getBoundingClientRect().top + window.scrollY : Infinity;
+    const active = probe >= technicalTop ? 'technical' : probe >= demoTop ? 'demo' : 'story';
+    navLinks.forEach(link => {
+      if (link.dataset.nav === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function queueNav() {
+    if (frame) return;
+    frame = window.requestAnimationFrame(updateNav);
+  }
+  window.addEventListener('scroll', queueNav, { passive: true });
+  window.addEventListener('resize', queueNav);
+  updateNav();
+
+  /* ----------------------------------------------------------- language */
+  const translatable = [...document.querySelectorAll('[data-en]')];
+  translatable.forEach(node => {
+    if (node.dataset.zh == null) node.dataset.zh = node.textContent;
+  });
+  const languageButtons = [...document.querySelectorAll('[data-language]')];
+  const pick = (en, zh) => (language === 'zh' ? zh : en);
+
+  function setLanguage(next) {
+    const key = next === 'en' ? 'en' : 'zh';
+    language = key;
+    document.documentElement.lang = key === 'en' ? 'en' : 'zh-CN';
+    translatable.forEach(node => {
+      const value = node.dataset[key];
+      if (value != null) node.textContent = value;
+    });
+    languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === key)));
+    try { localStorage.setItem('ontomosaic-enterprise-language-v4', key); } catch { /* private browsing */ }
+    hooks.forEach(hook => hook());
+  }
+
+  languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+
+  /* ---------------------------------------------------------- evolution */
+  const evolution = document.querySelector('[data-evolution]');
+  if (evolution) {
+    const tabs = [...evolution.querySelectorAll('[data-era-tab]')];
+    const panels = [...evolution.querySelectorAll('[data-era-panel]')];
+    const live = evolution.querySelector('[data-era-live]');
+    const source = evolution.querySelector('[data-era-source]');
+    const sources = {
+      apps: ['Application', '应用'],
+      workflow: ['Workflow', 'Workflow'],
+      agent: ['Ontology', '本体']
+    };
+    function setEra(era) {
+      evolution.dataset.era = era;
+      tabs.forEach(tab => {
+        const on = tab.dataset.eraTab === era;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(panel => { panel.hidden = panel.dataset.eraPanel !== era; });
+      const active = panels.find(panel => panel.dataset.eraPanel === era);
+      if (live && active) live.textContent = active.querySelector('h3')?.textContent || '';
+      if (source) source.textContent = pick(...sources[era]);
     }
-    function nodeMetaFor(label) { return ['identity resolved from workflow evidence', 'properties and state become queryable', label + ' → shared ontology']; }
-    function setStage(next) {
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => setEra(tab.dataset.eraTab));
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const index = tabs.indexOf(tab);
+        const next = event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? tabs.length - 1
+            : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].focus();
+        setEra(tabs[next].dataset.eraTab);
+      });
+    });
+    setEra('apps');
+    hooks.push(() => setEra(evolution.dataset.era || 'apps'));
+  }
+
+  /* ------------------------------------------------------------ mapping */
+  const mapping = document.querySelector('[data-mapping]');
+  if (mapping) {
+    const rows = [...mapping.querySelectorAll('.mapping-row[data-trace]')];
+    const note = mapping.querySelector('[data-map-copy]');
+    const clearButton = mapping.querySelector('[data-map-clear]');
+    const notes = {
+      intent: {
+        en: 'The activity label is only a candidate. It becomes an action when its intent class agrees with an effect class observed in data.',
+        zh: 'Activity 的名字只是候选。只有当它的意图类与数据中观察到的效果类一致时，它才成为一个 Action。'
+      },
+      guard: {
+        en: 'Rules state only part of the guard. The payment dependency comes from another action, and a source system can still reject the write.',
+        zh: '规则只说明了一部分 Guard。payment 依赖来自另一个 Action，而数据源本身也可能拒绝写入。'
+      },
+      effect: {
+        en: 'One action writes across systems. Its footprint is the set of properties it reads and writes, not a single table update.',
+        zh: '一个 Action 会跨系统写入。它的 footprint 是读写属性的集合，而不是一次单表 update。'
+      },
+      ground: {
+        en: 'Every entity type maps to a table grain; every property maps to a source column. The mapping is versioned together with the ontology.',
+        zh: '每个实体类型对应一张表的粒度；每个属性对应一个源字段。映射与本体一起版本化。'
+      }
+    };
+    const fallback = {
+      en: 'Select a row to trace the mapping from workflow intent to ontology element and source data.',
+      zh: '选择一行，追踪 Workflow 意图、Ontology 元素与源数据之间的映射。'
+    };
+    function updateNote() {
+      const key = mapping.dataset.trace;
+      if (note) note.textContent = key ? notes[key]?.[language] || fallback.en : fallback[language];
+      if (clearButton) clearButton.hidden = !key;
+    }
+    function setTrace(key) {
+      if (key) mapping.dataset.trace = key;
+      else delete mapping.dataset.trace;
+      rows.forEach(row => {
+        row.classList.toggle('is-active', Boolean(key) && row.dataset.trace === key);
+        row.setAttribute('aria-pressed', String(Boolean(key) && row.dataset.trace === key));
+      });
+      updateNote();
+    }
+    rows.forEach(row => row.addEventListener('click', () => {
+      setTrace(mapping.dataset.trace === row.dataset.trace ? null : row.dataset.trace);
+    }));
+    clearButton?.addEventListener('click', () => setTrace(null));
+    hooks.push(updateNote);
+    updateNote();
+  }
+
+  /* ---------------------------------------------------- induction lab */
+  const lab = document.querySelector('[data-lab]');
+  if (lab) {
+    const states = [
+      {
+        title: 'Fulfill order',
+        subtitle: '“Stock and captured payment allow the order to leave the warehouse.”',
+        task: ['When an order is confirmed, the operator checks stock and payment.', 'Quantity must be available and payment captured before the order leaves.', 'Fulfilling reserves stock, ships the order, posts revenue, and starts the SLA clock.'],
+        concepts: ['order', 'stock', 'payment'],
+        actions: ['check', 'reserve', 'ship', 'post'],
+        graph: ['ORDER', 'INVENTORY', 'PAYMENT', 'FULFILL', 'ERP'],
+        graphState: 'DRAFT / 01',
+        sourceKicker: 'WORKFLOW TASK DESCRIPTION',
+        step: '01 / SCAN WORKFLOW',
+        copy: 'Read the activity and its rule. Extract the objects, the intent, and the writes it implies.',
+        detail: ['Fulfill order', 'order.status = confirmed AND stock.available >= qty AND payment.status = captured', 'order.status := fulfilled; stock.reserved += qty; +Shipment', 'FulfillOrder → Order, Inventory, Shipment'],
+        schema: ['FulfillOrder', 'guard · effect · footprint'],
+        provenance: 'oms.order.status · wms.stock.available · fulfillment.v2 §Fulfill order'
+      },
+      {
+        title: 'Pay order',
+        subtitle: '“Payment must be captured against the order before fulfillment.”',
+        task: ['The finance operator captures payment against the confirmed order.', 'Capture must succeed on the mandate before the order can move.', 'Capturing records the payment and unlocks the order for fulfillment.'],
+        concepts: ['payment', 'order', 'mandate'],
+        actions: ['authorize', 'capture', 'record', 'unlock'],
+        graph: ['PAYMENT', 'ORDER', 'MANDATE', 'CAPTURE', 'LEDGER'],
+        graphState: 'DRAFT / 02',
+        sourceKicker: 'WORKFLOW TASK DESCRIPTION',
+        step: '02 / SCAN WORKFLOW',
+        copy: 'A second activity adds a guard the fulfillment action depends on: payment must be captured.',
+        detail: ['Pay order', 'order.status = confirmed AND mandate.active', 'payment.status := captured; order.unlocked := true', 'PayOrder → Payment, Order'],
+        schema: ['PayOrder', 'mandate · capture'],
+        provenance: 'oms.payment.status · oms.mandate.amount · payments.v1 §Pay order'
+      },
+      {
+        title: 'Backorder',
+        subtitle: '“When stock is short, the order is backordered instead of shipped.”',
+        task: ['If stock does not cover the quantity, the order cannot ship.', 'Backordering splits the order and raises a purchase order.', 'Both FulfillOrder and BackorderOrder write the same status, but leave different futures.'],
+        concepts: ['order', 'stock', 'backorder'],
+        actions: ['check', 'split', 'backorder', 'notify'],
+        graph: ['ORDER', 'STOCK', 'BACKORDER', 'SPLIT', 'ERP'],
+        graphState: 'DRAFT / 03',
+        sourceKicker: 'WORKFLOW TASK DESCRIPTION',
+        step: '03 / DISAMBIGUATE',
+        copy: 'The same write can denote two actions. Intent and effect classes must be separated by their futures.',
+        detail: ['Fulfill vs Backorder', 'stock.available < qty AND supplier.lead_time <= sla', 'order.status := processed', 'FulfillOrder → Shipment; BackorderOrder → PurchaseOrder'],
+        schema: ['FulfillOrder | BackorderOrder', 'same write · different future'],
+        provenance: 'wms.stock.available · erp.purchase_order · fulfillment.v2 §Backorder'
+      },
+      {
+        title: 'Unified workflow graph',
+        subtitle: '“Three workflows now share one graph of objects, actions and writes.”',
+        task: ['Merge Order, Payment, Inventory, Shipment and Ledger into shared identities.', 'Resolve repeated actions into reusable guards and effects.', 'Connect every workflow write to the system of record it updates.'],
+        concepts: ['order', 'payment', 'shipment', 'ledger'],
+        actions: ['merge', 'normalize', 'link', 'write'],
+        graph: ['ORDER', 'PAYMENT', 'INVENTORY', 'SHIPMENT', 'LEDGER'],
+        graphState: 'MERGED / 04',
+        sourceKicker: 'MERGED WORKFLOW INPUT',
+        step: '04 / MERGE ALL WORKFLOWS',
+        copy: 'All workflow graphs and action sets are merged into one shared operating model.',
+        detail: ['Normalize shared identity', 'same entity.id AND source.trusted = true', 'order.id = canonical_order.id', 'Workflow → Shared object'],
+        schema: ['EnterpriseGraph', 'identity · action · system_ref'],
+        provenance: '3 workflows · OMS + WMS + ERP · 59 entity types'
+      },
+      {
+        title: 'Replay & debug',
+        subtitle: '“Replay systems and documents to find and repair missing edges.”',
+        task: ['Replay oms.order.status against the fulfillment rule and the payment record.', 'Compare erp.ledger.revenue with the order amount.', 'Flag a missing carrier edge, repair it, and run the action again.'],
+        concepts: ['status', 'stock', 'carrier'],
+        actions: ['read', 'compare', 'flag', 'repair'],
+        graph: ['STATUS', 'STOCK', 'CARRIER', 'POLICY', 'LOG'],
+        graphState: 'VERIFY / 05',
+        sourceKicker: 'EVIDENCE REPLAY INPUT',
+        step: '05 / VALIDATE ONTOLOGY',
+        copy: 'Read fields, documents and logs. Re-simulate the workflows until the graph holds.',
+        detail: ['Repair carrier edge', 'log.actor = warehouse_owner AND evidence.confidence > 0.9', 'shipment.carrier = log.actor', 'Shipment → Carrier.id'],
+        schema: ['ValidationRun', 'source · actor · confidence'],
+        provenance: 'oms.order.status · wms.stock.available · erp.ledger.revenue'
+      },
+      {
+        title: 'Enterprise ontology',
+        subtitle: '“A shared layer that every workflow can read from and write back to.”',
+        task: ['Order, payment, inventory, shipment and ledger now share stable identities.', 'Actions resolve to reusable guards, owners and system writes.', 'Every new workflow can query the graph and add evidence back to it.'],
+        concepts: ['order', 'payment', 'shipment', 'sla'],
+        actions: ['query', 'decide', 'write', 'learn'],
+        graph: ['ORDER', 'PAYMENT', 'SHIPMENT', 'SLA', 'ERP'],
+        graphState: 'READY / 06',
+        sourceKicker: 'PUBLISHED ONTOLOGY',
+        step: '06 / PUBLISH ONTOLOGY',
+        copy: 'The ontology is ready: grounded in evidence, reusable across every workflow.',
+        detail: ['Write shared context', 'evidence.confidence ≥ 0.98 AND source.trusted = true', 'ontology.version = 1.0', 'Workflow → Ontology → System'],
+        schema: ['EnterpriseOntology', 'identity · policy · provenance'],
+        provenance: '3 workflows · 70 tables · 664 columns · 29 actions'
+      }
+    ];
+    const statesZh = [
+      { subtitle: '“库存与已到账的付款，允许订单离开仓库。”', task: ['当订单确认后，操作员检查库存与付款。', '数量必须有货，付款必须到账，订单才能发出。', '发货会预留库存、发出订单、确认收入，并启动 SLA 计时。'], copy: '读取 Activity 及其规则，抽取对象、意图以及它隐含的写入。' },
+      { subtitle: '“在发货之前，付款必须对订单完成入账。”', task: ['财务操作员对已确认的订单捕获付款。', '授权必须成功，订单才能继续流转。', '入账会记录付款，并解锁订单进入发货。'], copy: '第二个 Activity 增加了一个发货 Action 所依赖的 Guard：付款必须已到账。' },
+      { subtitle: '“当库存不足时，订单转为缺货补发，而不是发货。”', task: ['如果库存不足以覆盖数量，订单无法发出。', '缺货补发会拆分订单，并生成采购单。', 'FulfillOrder 与 BackorderOrder 写入相同状态，却留下不同的未来。'], copy: '同一个 delta 可能表示两个 Action。意图类与效果类必须按它们留下的未来来区分。' },
+      { subtitle: '“三段工作流现在共享同一张对象、动作与写入的图。”', task: ['把 Order、Payment、Inventory、Shipment 和 Ledger 合并为共享身份。', '把重复的 Action 归并为可复用的 Guard 与 Effect。', '把每一次工作流写入连接到它更新的系统记录。'], copy: '所有工作流图与动作集合并为一张共享的运行模型。' },
+      { subtitle: '“回放系统与文档，发现并修复缺失的边。”', task: ['用发货规则和付款记录回放 oms.order.status。', '把 erp.ledger.revenue 与订单金额进行比较。', '标记缺失的 carrier 边，修复它，再运行一次 Action。'], copy: '读取字段、文档与日志，反复模拟工作流，直到图成立。' },
+      { subtitle: '“一张每个工作流都能读取、也能写回的共同层。”', task: ['Order、Payment、Inventory、Shipment 和 Ledger 现在共享稳定身份。', 'Actions 解析为可复用的 Guard、Owner 与系统写入。', '每个新工作流都能查询这张图，并把证据写回。'], copy: '本体已就绪：扎根于证据，可跨每个工作流复用。' }
+    ];
+    const kickersZh = ['WORKFLOW 任务描述', 'WORKFLOW 任务描述', 'WORKFLOW 任务描述', '已合并的 Workflow 输入', '证据回放输入', '已发布的本体'];
+
+    const nodes = [...lab.querySelectorAll('[data-node]')];
+    const inputs = [...lab.querySelectorAll('[data-input]')];
+    const phases = [...lab.querySelectorAll('[data-phase]')];
+    const inputPhase = lab.querySelector('[data-phase-step]');
+    const playButton = lab.querySelector('[data-lab-play]');
+    const playLabel = lab.querySelector('[data-lab-play-label]');
+    const statusLabel = lab.querySelector('[data-lab-status]');
+    const live = lab.querySelector('[data-lab-live]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const total = states.length;
+    let stage = 0;
+    let playing = !reduceMotion.matches;
+    let timer = 0;
+    let inView = false;
+    let hovering = false;
+    let focusWithin = false;
+
+    function canPlay() {
+      return playing && inView && !hovering && !focusWithin && !document.hidden && stage < total - 1;
+    }
+    function stopTimer() {
+      if (!timer) return;
+      window.clearInterval(timer);
+      timer = 0;
+    }
+    function startTimer() {
+      stopTimer();
+      if (!canPlay()) return;
+      timer = window.setInterval(() => render(Math.min(stage + 1, total - 1)), 6500);
+    }
+    function updateControls() {
+      if (playLabel) {
+        const replay = !playing && stage === total - 1;
+        playLabel.textContent = replay ? pick('Replay', '重播') : playing ? pick('Pause', '暂停') : pick('Play', '播放');
+      }
+      if (playButton) {
+        playButton.setAttribute('aria-pressed', String(playing));
+        playButton.setAttribute('aria-label', playing ? 'Pause the live trace' : 'Play the live trace');
+      }
+      if (statusLabel) statusLabel.textContent = playing ? pick('Simulating', '模拟中') : pick('Paused', '已暂停');
+    }
+    function render(next, options = {}) {
       stage = next;
       const data = states[stage];
+      const zh = language === 'zh' ? statesZh[stage] : null;
       lab.dataset.stage = String(stage);
-      inputCards.forEach((card, index) => { const active = index === stage && stage < 3; card.classList.toggle('is-active', active); card.querySelector('i').textContent = active ? 'currently compiling' : stage >= 3 ? 'compiled ✓' : 'queued for compilation'; });
-      phaseButtons.forEach((button) => button.classList.toggle('is-active', Number(button.dataset.stage) === stage));
-      phaseInput?.classList.toggle('is-active', stage < 3);
-      lab.querySelector('.build-phases')?.classList.toggle('is-processing', stage >= 3);
-      lab.querySelector('.source-title').textContent = data.title;
-      lab.querySelector('.source-subtitle').textContent = data.subtitle;
-      lab.querySelector('.source-kicker').textContent = stage >= 3 ? (stage === 3 ? 'MERGED WORKFLOW INPUT' : stage === 4 ? 'EVIDENCE REPLAY INPUT' : 'PUBLISHED ONTOLOGY') : 'WORKFLOW TASK DESCRIPTION';
-      lab.querySelectorAll('.task-line').forEach((line, index) => {
-        line.textContent = data.task[index];
-        line.classList.remove('is-scanning');
-        void line.offsetWidth;
-        window.setTimeout(() => line.classList.add('is-scanning'), index * 260);
+
+      inputs.forEach((card, index) => {
+        const active = index === stage && stage < 3;
+        card.classList.toggle('is-active', active);
+        if (active) card.setAttribute('aria-current', 'step');
+        else card.removeAttribute('aria-current');
+        const status = card.querySelector('[data-input-state]');
+        if (status) {
+          status.textContent = active
+            ? pick('Reading', '正在读取')
+            : stage >= 3
+              ? pick('Induced ✓', '已归纳 ✓')
+              : pick('Queued', '等待归纳');
+        }
       });
-      lab.querySelector('.extract-concepts').innerHTML = data.concepts.map(item => `<b>${item}</b>`).join('');
-      lab.querySelector('.extract-actions').innerHTML = data.actions.map(item => `<b>${item}</b>`).join('');
-      renderGraph(data);
-      ['action-one', 'action-two', 'action-three', 'action-four'].forEach((className, index) => { lab.querySelector(`.${className}`).textContent = data.actions[index]; });
-      lab.querySelector('.graph-state').textContent = data.state;
-      lab.querySelector('.detail-label').textContent = 'SELECTED ACTION';
-      lab.querySelector('.detail-action').textContent = data.detail[0];
-      lab.querySelector('.detail-guard').textContent = data.detail[1];
-      lab.querySelector('.detail-effect').textContent = data.detail[2];
-      lab.querySelector('.detail-writes').textContent = data.detail[3];
-      lab.querySelector('.schema-type').textContent = data.schema[0];
-      lab.querySelector('.schema-properties').textContent = data.schema[1];
-      lab.querySelector('.provenance-copy').textContent = data.provenance;
-      lab.querySelector('.trace-step').textContent = data.step;
-      lab.querySelector('.trace-copy').textContent = data.copy;
+      phases.forEach(button => {
+        const on = Number(button.dataset.phase) === stage;
+        button.classList.toggle('is-active', on);
+        button.setAttribute('aria-pressed', String(on));
+      });
+      if (inputPhase) {
+        inputPhase.classList.toggle('is-active', stage < 3);
+        inputPhase.setAttribute('aria-pressed', String(stage < 3));
+      }
+
+      const kicker = lab.querySelector('[data-lab-source-kicker]');
+      if (kicker) kicker.textContent = language === 'zh' ? kickersZh[stage] : data.sourceKicker;
+      lab.querySelector('[data-lab-title]').textContent = data.title;
+      lab.querySelector('[data-lab-subtitle]').textContent = zh?.subtitle ?? data.subtitle;
+      lab.querySelectorAll('[data-task-line]').forEach((line, index) => {
+        line.textContent = (zh?.task ?? data.task)[index];
+      });
+      lab.querySelector('[data-lab-concepts]').innerHTML = data.concepts.map(item => `<b>${item}</b>`).join('');
+      lab.querySelector('[data-lab-actions]').innerHTML = data.actions.map(item => `<b>${item}</b>`).join('');
+      nodes.forEach((node, index) => {
+        const label = node.querySelector('text');
+        if (label) label.textContent = data.graph[index];
+      });
+      lab.querySelector('[data-lab-graph-state]').textContent = data.graphState;
+      lab.querySelector('[data-lab-action-title]').textContent = data.detail[0];
+      lab.querySelector('[data-lab-guard]').textContent = data.detail[1];
+      lab.querySelector('[data-lab-effect]').textContent = data.detail[2];
+      lab.querySelector('[data-lab-writes]').textContent = data.detail[3];
+      lab.querySelector('[data-lab-provenance]').textContent = data.provenance;
+      lab.querySelector('[data-lab-step]').textContent = data.step;
+      lab.querySelector('[data-lab-copy]').textContent = zh?.copy ?? data.copy;
+      if (options.announce && live) live.textContent = `${data.step}: ${data.title}`;
+      lab.classList.remove('is-updating');
+      void lab.offsetWidth;
+      lab.classList.add('is-updating');
+      window.setTimeout(() => lab.classList.remove('is-updating'), 520);
+      if (stage >= total - 1) {
+        playing = false;
+        stopTimer();
+      }
+      updateControls();
+      if (canPlay()) startTimer();
+      else stopTimer();
     }
-    const nodeMeta = {
-      vendor: ['Business object', 'identity · status · tax_id', 'vendor.status = active', 'Vendor → Account.vendor_id'],
-      invoice: ['Business object', 'amount · approval_status · source', 'invoice.amount > 0', 'Invoice → SAP.invoice'],
-      owner: ['Role / actor', 'id · team · authority', 'owner.is_authorized = true', 'Owner → Approval.owner'],
-      approval: ['Decision object', 'status · owner · timestamp', 'policy.conditions = satisfied', 'Approval → Invoice.approval_status'],
-      sap: ['System of record', 'system · object_id · sync_state', 'source.trusted = true', 'SAP → workflow context']
-    };
-    function showSelection(title, values, kind) {
-      cy?.elements().removeClass('is-selected');
-      lab.querySelector('.detail-label').textContent = kind;
-      lab.querySelector('.detail-action').textContent = title;
-      lab.querySelector('.detail-guard').textContent = values[0];
-      lab.querySelector('.detail-effect').textContent = values[1];
-      lab.querySelector('.detail-writes').textContent = values[2];
-      lab.querySelectorAll('.graph-node,.edge-label,.action-rail button').forEach(item => item.classList.remove('is-selected'));
+    function pause() {
+      playing = false;
+      stopTimer();
+      updateControls();
     }
-    lab.querySelectorAll('.graph-node').forEach(node => node.addEventListener('click', () => {
-      node.classList.add('is-selected');
-      showSelection(node.textContent, nodeMeta[node.dataset.node] || ['entity discovered in task language', 'properties resolved from evidence', 'writes back to shared ontology'], 'SELECTED NODE');
-      node.classList.add('is-selected');
+    function togglePlay() {
+      if (stage === total - 1) {
+        playing = true;
+        render(0);
+        return;
+      }
+      playing = !playing;
+      if (playing) startTimer();
+      else stopTimer();
+      updateControls();
+    }
+
+    inputs.forEach(card => card.addEventListener('click', () => {
+      pause();
+      render(Number(card.dataset.input), { announce: true });
     }));
-    const edgeMeta = {
-      'vendor-invoice': ['vendor.id is present', 'invoice.vendor_id = vendor.id', 'Invoice.vendor_id'],
-      'vendor-owner': ['vendor onboarding is approved', 'vendor.owner_id = owner.id', 'Vendor.owner_id'],
-      'invoice-approval': ['invoice.amount exceeds policy threshold', 'approval.subject_id = invoice.id', 'Approval.subject_id'],
-      'owner-approval': ['owner is authorized for the amount', 'approval.owner = owner.id', 'Approval.owner_id'],
-      'approval-sap': ['approval.status = approved', 'sap.invoice.approval_status = approved', 'SAP.invoice.approval_status']
-    };
-    lab.querySelectorAll('[data-edge]').forEach(edge => edge.addEventListener('click', () => {
-      edge.classList.add('is-selected');
-      const key = edge.dataset.edge;
-      showSelection(edge.textContent || key.replace('-', ' → '), edgeMeta[key] || ['edge validated by replay', 'relationship becomes reusable', 'ontology relationship'], 'SELECTED EDGE');
-      edge.classList.add('is-selected');
+    phases.forEach(button => button.addEventListener('click', () => {
+      pause();
+      render(Number(button.dataset.phase), { announce: true });
     }));
-    lab.querySelectorAll('.action-rail button').forEach(action => action.addEventListener('click', () => {
-      action.classList.add('is-selected');
-      const data = states[stage];
-      showSelection(action.textContent, [data.detail[1], data.detail[2], data.detail[3]], 'SELECTED ACTION');
-      action.classList.add('is-selected');
-    }));
-    setStage(0);
-    phaseButtons.forEach(button => button.addEventListener('click', () => setStage(Number(button.dataset.stage))));
-    let timer = window.setInterval(() => setStage((stage + 1) % states.length), 4700);
-    lab.addEventListener('mouseenter', () => window.clearInterval(timer));
-    lab.addEventListener('mouseleave', () => { timer = window.setInterval(() => setStage((stage + 1) % states.length), 4700); });
+    inputPhase?.addEventListener('click', () => {
+      pause();
+      render(0, { announce: true });
+    });
+    inputPhase?.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      pause();
+      render(0, { announce: true });
+    });
+    if (inputPhase) {
+      inputPhase.tabIndex = 0;
+      inputPhase.setAttribute('role', 'button');
+    }
+    playButton?.addEventListener('click', togglePlay);
+    lab.addEventListener('mouseenter', () => { hovering = true; stopTimer(); });
+    lab.addEventListener('mouseleave', () => { hovering = false; startTimer(); });
+    lab.addEventListener('focusin', () => { focusWithin = true; stopTimer(); });
+    lab.addEventListener('focusout', event => {
+      if (lab.contains(event.relatedTarget)) return;
+      focusWithin = false;
+      startTimer();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopTimer();
+      else startTimer();
+    });
+    reduceMotion.addEventListener?.('change', event => {
+      if (!event.matches) return;
+      playing = false;
+      stopTimer();
+      updateControls();
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        inView = entries.some(entry => entry.isIntersecting);
+        if (inView) startTimer();
+        else stopTimer();
+      }, { threshold: .12 });
+      observer.observe(lab);
+    } else {
+      inView = true;
+      startTimer();
+    }
+
+    render(0);
+    hooks.push(() => render(stage));
   }
 
-  const closing = document.querySelector('.closing');
-  if (closing) {
-    closing.className = 'connect-work';
-    closing.id = 'connect';
-    closing.innerHTML = `<div class="wrap connect-inner"><div class="connect-heading"><p class="kicker">04 / CONNECT THE WORK</p><h2 data-zh="让每个工作流都成为可观测、可询问、可行动的系统。" data-en="Make every workflow observable, queryable, and actionable.">Make every workflow observable, queryable, and actionable.</h2><p data-zh="Ontology layer 把分析、决策和员工行动连接到同一份实时上下文中。" data-en="The ontology layer connects analysis, decisions, and employee action to the same live context.">The ontology layer connects analysis, decisions, and employee action to the same live context.</p></div><div class="connect-cases"><article class="connect-case case-replay"><span class="case-number">01 / OBSERVE</span><div class="case-icon">↻</div><h3>Workflow Replay &amp; Profiling</h3><p>Replay 1.2M purchase approvals as a living execution graph. See exactly where work waits, branches, and breaks.</p><div class="case-metric"><b>−37%</b><span>avoidable approval latency</span></div><div class="case-flow"><i>REQUEST</i><i>→</i><i class="hot">POLICY GATE</i><i>→</i><i>ERP WRITE</i></div><div class="case-alert">⚠ 184 instances bypassed the preferred owner path <strong>Inspect path ↗</strong></div></article><article class="connect-case case-bi"><span class="case-number">02 / ASK</span><div class="case-icon">⌁</div><h3>Interactive BI for Workflow Instances</h3><p>Ask a business question in plain language. The graph traces the answer from an executive metric to the exact instances and decisions.</p><div class="case-query">“Why did EMEA renewals slip this week?”<strong>→ 62 late instances · 4 shared blockers</strong></div><div class="case-breakdown"><span><b>41%</b> legal review</span><span><b>33%</b> pricing exception</span><span><b>26%</b> missing owner</span></div></article><article class="connect-case case-agent"><span class="case-number">03 / ACT</span><div class="case-icon">✦</div><h3>Personal Work Agents</h3><p>An employee’s agent sees the same ontology, but only the context and actions they are allowed to use.</p><div class="agent-command"><span>FINANCE OWNER / LIVE QUEUE</span><b>“Prepare the next 5 approvals.”</b><small>Agent found 3 policy matches · 1 missing document · 1 escalation</small><i>REVIEW CONTEXT <em>→</em> WRITE DECISION</i></div></article><article class="connect-case case-more"><span class="case-number">04 / EXTEND</span><div class="case-icon">＋</div><h3>From One Workflow to an Operating System</h3><p>Reuse the same objects, guards, and actions to launch new applications without rebuilding the business model each time.</p><div class="case-tags"><span>CONTROL TOWER</span><span>COMPLIANCE RADAR</span><span>FORECAST ENGINE</span><span>AI COPILOT</span></div><div class="case-deploy"><b>47</b><span>reusable actions now available across teams</span></div><a href="#demo">Open the operating view ↗</a></article></div></div>`;
+  /* ------------------------------------------------------------- motion */
+  const motionPlates = [...document.querySelectorAll('[data-motion]')];
+  const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const replayButton = document.querySelector('[data-replay]');
+  const transitionPlate = document.querySelector('.transition-plate');
+  if ('IntersectionObserver' in window && !reduceQuery.matches) {
+    const motionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-live');
+        motionObserver.unobserve(entry.target);
+      });
+    }, { threshold: .28 });
+    motionPlates.forEach(el => motionObserver.observe(el));
+  } else {
+    motionPlates.forEach(el => el.classList.add('is-live'));
   }
+  replayButton?.addEventListener('click', () => {
+    if (!transitionPlate) return;
+    transitionPlate.classList.remove('is-live');
+    void transitionPlate.offsetWidth;
+    transitionPlate.classList.add('is-live');
+  });
 
-  const nodes = [...document.querySelectorAll('[data-zh][data-en]')];
-  const buttons = [...document.querySelectorAll('[data-language]')];
-  function setLanguage(language) {
-    const key = language === 'en' ? 'en' : 'zh';
-    document.documentElement.lang = key === 'en' ? 'en' : 'zh-CN';
-    nodes.forEach(node => { node.textContent = node.dataset[key]; });
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === key)));
-    if (menu) menu.textContent = key === 'en' ? 'Menu ☰' : '导航 ☰';
-    try { localStorage.setItem('ontomosaic-enterprise-language-v2', key); } catch { /* private browsing */ }
-  }
-  buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
-  let language = 'en';
-  try { language = localStorage.getItem('ontomosaic-enterprise-language-v2') || language; } catch { /* default language */ }
+  /* ------------------------------------------------------------ startup */
+  try {
+    const query = new URLSearchParams(window.location.search).get('lang');
+    if (query === 'en' || query === 'zh') language = query;
+    else language = localStorage.getItem('ontomosaic-enterprise-language-v4') || language;
+  } catch { /* default language */ }
   setLanguage(language);
 })();

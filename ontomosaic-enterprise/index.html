@@ -3,19 +3,856 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OntoMosaic-Enterprise | DataMosaic</title>
-  <meta name="description" content="Connecting Your Business Workflows with an evolving enterprise ontology.">
+  <title data-en="OntoMosaic-Enterprise | Induce an enterprise world model from workflows" data-zh="OntoMosaic-Enterprise | 将你的 Workflow 归纳为企业世界模型">OntoMosaic-Enterprise | Induce an enterprise world model from workflows</title>
+  <meta name="description" content="Codd's relational model gave enterprises a schema of state. OntoMosaic-Enterprise adds the schema of change: induce an evolving enterprise world model from workflows and data.">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip" href="#system" data-zh="跳到正文" data-en="Skip to content">Skip to content</a>
-  <header class="topbar"><div class="wrap topbar-inner"><a class="wordmark" href="../"><img src="logo.svg" alt="" aria-hidden="true"><span>OntoMosaic</span><b>-Enterprise</b></a><nav class="nav" id="main-nav" aria-label="Main navigation"><a href="../" data-zh="DataMosaic 主页" data-en="DataMosaic home">DataMosaic home</a><a href="#system" data-zh="工作原理" data-en="How it works">How it works</a><a href="#demo" data-zh="演示" data-en="Demo">Demo</a><a class="nav-cta" href="https://github.com/HKUSTDial/DataMosaic" target="_blank" rel="noreferrer">GitHub ↗</a></nav><div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language="zh" aria-pressed="false">中文</button><button type="button" data-language="en" aria-pressed="true">EN</button></div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu ☰</button></div></header>
+  <a class="skip" href="#story" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
+
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="../">
+        <img src="logo.svg" alt="" aria-hidden="true">
+        <span>OntoMosaic<b>-Enterprise</b></span>
+      </a>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="#story" data-nav="story" data-en="Story" data-zh="故事">Story</a>
+        <a href="#demo" data-nav="demo" data-en="Demo" data-zh="演示">Demo</a>
+        <a href="#technical" data-nav="technical" data-en="Technical details" data-zh="技术细节">Technical details</a>
+        <a class="nav-ext" href="https://github.com/HKUSTDial/DataMosaic" target="_blank" rel="noreferrer">GitHub<span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Choose language">
+        <button type="button" data-language="zh" aria-pressed="false">中文</button>
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-en="Menu" data-zh="菜单">Menu</button>
+    </div>
+  </header>
+
   <main>
-    <section class="hero" id="about"><div class="hero-grid wrap"><div class="hero-copy"><p class="eyebrow"><i></i>ONTOLOGY LAYER / ENTERPRISE</p><h1 data-zh="连接你的业务工作流" data-en="Connecting Your Business Workflows">Connecting Your Business Workflows</h1><p class="hero-lede" data-zh="OntoMosaic-Enterprise 把分散在团队、系统和文档里的工作流，连接成一张持续生长的企业语义图。让行动可见，让知识可复用。" data-en="OntoMosaic-Enterprise turns the workflows scattered across teams, systems and documents into an enterprise graph that keeps growing. Make action visible. Make knowledge reusable.">OntoMosaic-Enterprise turns the workflows scattered across teams, systems and documents into an enterprise graph that keeps growing. Make action visible. Make knowledge reusable.</p><div class="hero-links"><a class="btn primary" href="#demo"><span>▶</span><span data-zh="观看演示" data-en="Watch the demo">Watch the demo</span><span>↗</span></a><a class="btn" href="#system"><span data-zh="探索系统" data-en="Explore the system">Explore the system</span><span>↓</span></a></div><div class="hero-meta"><span>WORKFLOW-NATIVE</span><span>ONTOLOGY-DRIVEN</span><span>ALWAYS EVOLVING</span></div></div><figure class="hero-film"><div class="film-label"><i></i> WORKFLOW → ONTOLOGY</div><img class="hero-demo" src="enterprise-demo.gif" alt="OntoMosaic-Enterprise workflow-to-ontology demonstration" decoding="async"><figcaption><span>OntoMosaic-Enterprise / Product walkthrough</span><b>DEMO</b></figcaption><blockquote>“The atomic unit of the enterprise is the workflow.”<cite>Shyam Sankar, CTO, Palantir</cite></blockquote></figure></div><div class="hero-rail wrap"><span>ONE SHARED LANGUAGE FOR THE WORK THAT MOVES YOUR BUSINESS</span><i></i><b>Workflows</b><i></i><b>Ontology</b><i></i><b>Applications</b></div></section>
-    <section class="system wrap" id="system"><div class="section-heading"><p class="kicker">01 / HOW IT WORKS</p><h2 data-zh="从每一次行动，长出一张共同的图。" data-en="A living graph, grounded in every action.">A living graph, grounded in every action.</h2><p class="section-intro" data-zh="业务工作流是企业最接近现实的语言。OntoMosaic-Enterprise 将动作、角色、对象和数据放在同一个运行图里，让本体成为连接业务与智能应用的共同层。" data-en="Business workflows are the closest thing an enterprise has to a shared language. OntoMosaic-Enterprise puts actions, roles, objects and data on one operating graph, making ontology the common layer between work and intelligent applications.">Business workflows are the closest thing an enterprise has to a shared language. OntoMosaic-Enterprise puts actions, roles, objects and data on one operating graph, making ontology the common layer between work and intelligent applications.</p></div><div class="workflow-board" aria-label="Workflow and data layers"><div class="board-topline"><span>WORKFLOW LAYER</span><small>What the business does</small></div><div class="workflow-track"><article class="workflow-node"><span class="node-index">01</span><strong>Request</strong><small>Customer need enters</small></article><span class="track-arrow">→</span><article class="workflow-node action"><span class="node-index">02</span><strong>ACTION</strong><small>Team makes a decision</small></article><span class="track-arrow">→</span><article class="workflow-node"><span class="node-index">03</span><strong>Approve</strong><small>Policy is applied</small></article><span class="track-arrow">→</span><article class="workflow-node"><span class="node-index">04</span><strong>Fulfill</strong><small>Outcome is delivered</small></article></div><div class="board-connector" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="board-bottomline"><span>DATA + ONTOLOGY LAYER</span><small>What the enterprise understands</small></div><div class="data-layer"><div class="data-cluster"><span class="cluster-label">EVENTS</span><b>request.created</b><b>decision.recorded</b><b>order.fulfilled</b></div><div class="ontology-core"><span class="core-orbit orbit-a"></span><span class="core-orbit orbit-b"></span><span class="core-tag">ONTOLOGY</span><strong>Shared meaning</strong><small>roles · objects · relations · rules</small></div><div class="data-cluster right"><span class="cluster-label">SYSTEMS</span><b>CRM</b><b>ERP</b><b>Knowledge base</b></div></div><div class="board-caption"><span>Every action leaves a trace.</span><strong>Every trace becomes reusable context.</strong></div></div><div class="system-notes"><span><b>ACTION</b> names what happened.</span><span><b>ONTOLOGY</b> explains what it means.</span><span><b>DATA</b> keeps it grounded.</span></div></section>
-    <section class="demo wrap" id="demo"><div class="demo-heading"><div><p class="kicker">03 / SEE IT IN ACTION</p><h2 data-zh="让工作流自己讲清楚。" data-en="Let the workflow tell the story.">Let the workflow tell the story.</h2></div><p data-zh="从业务资料到可复用本体，再到下游应用，一次看清完整链路。" data-en="From business material to a reusable ontology and downstream applications, see the complete loop in one walkthrough.">From business material to a reusable ontology and downstream applications, see the complete loop in one walkthrough.</p></div><figure class="player"><figcaption><span>● ● ●　 OntoMosaic-Enterprise</span><b>PRODUCT DEMO</b></figcaption><video controls playsinline preload="metadata"><source src="enterprise-demo.mp4" type="video/mp4"></video></figure></section>
-    <section class="closing wrap"><p class="kicker">04 / CONNECT THE WORK</p><h2 data-zh="每一个工作流，都是企业智能的下一块积木。" data-en="Every workflow is a building block for enterprise intelligence.">Every workflow is a building block for enterprise intelligence.</h2><a class="btn primary" href="../" data-zh="回到 DataMosaic" data-en="Back to DataMosaic">Back to DataMosaic ↗</a></section>
-  </main><footer><div class="wrap"><span>OntoMosaic-Enterprise · DataMosaic</span><span>Connecting Your Business Workflows.</span><a href="#about" aria-label="Back to top">↑</a></div></footer><script src="https://unpkg.com/cytoscape@3.31.2/dist/cytoscape.min.js"></script><script src="script.js"></script>
+    <section class="hero" id="story">
+      <div class="shell">
+        <h1 class="hero-title">
+          <span data-en="Induce an enterprise world model" data-zh="将你的 Workflow">Induce an enterprise world model</span>
+          <span data-en="from your workflows." data-zh="归纳为企业世界模型。">from your workflows.</span>
+        </h1>
+
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="lede" data-en="Codd's relational model gave enterprises a schema of state. OntoMosaic adds the missing half — a schema of change. We observe workflows and data, infer the entities, actions and effects behind them, and induce a single, evolving enterprise world model." data-zh="Codd 的关系模型给了企业一套描述「世界状态」的 Schema。OntoMosaic 补上缺失的另一半——描述「世界如何改变」的 Schema of Change。我们观察 Workflow 与数据，推演其中的实体、动作与效果，并把它们归纳成一张持续演化的企业世界模型。">Codd's relational model gave enterprises a schema of state. OntoMosaic adds the missing half — a schema of change. We observe workflows and data, infer the entities, actions and effects behind them, and induce a single, evolving enterprise world model.</p>
+
+            <div class="hero-actions">
+              <a class="button" href="#demo" data-en="Watch the demo" data-zh="观看演示">Watch the demo</a>
+              <a class="text-link" href="#technical" data-en="Read the technical details" data-zh="阅读技术细节">Read the technical details</a>
+            </div>
+
+            <nav class="contents" aria-label="Contents">
+              <a href="#state"><span>01</span><b data-en="The world is a set of state variables." data-zh="世界，是一组状态变量。">The world is a set of state variables.</b></a>
+              <a href="#change"><span>02</span><b data-en="But the world never stands still." data-zh="但世界从不静止。">But the world never stands still.</b></a>
+              <a href="#evolution"><span>03</span><b data-en="From applications, to workflows, to agents." data-zh="从应用到 Workflow，再到 Agent。">From applications, to workflows, to agents.</b></a>
+              <a href="#induce"><span>04</span><b data-en="Induce a world model from workflows." data-zh="从 Workflow 归纳出企业世界模型。">Induce a world model from workflows.</b></a>
+              <a href="#demo"><span>05</span><b data-en="See it run." data-zh="看它跑起来。">See it run.</b></a>
+            </nav>
+          </div>
+
+          <figure class="plate hero-plate" data-motion>
+            <div class="plate-head">
+              <span class="plate-no" data-en="Plate 01" data-zh="图版 01">Plate 01</span>
+              <span class="plate-meta"><i aria-hidden="true"></i><span data-en="World model v1.0 — grounded" data-zh="世界模型 v1.0 — 已扎根">World model v1.0 — grounded</span></span>
+            </div>
+
+            <div class="plate-canvas">
+              <div class="plate-state">
+                <article class="state-card">
+                  <p class="state-name" data-en="Order" data-zh="订单">Order</p>
+                  <dl>
+                    <div><dt>status</dt><dd>confirmed</dd></div>
+                    <div><dt>qty</dt><dd>120</dd></div>
+                    <div><dt>amount</dt><dd>120k</dd></div>
+                  </dl>
+                </article>
+                <article class="state-card">
+                  <p class="state-name" data-en="Payment" data-zh="付款">Payment</p>
+                  <dl>
+                    <div><dt>status</dt><dd>captured</dd></div>
+                    <div><dt>amount</dt><dd>120k</dd></div>
+                    <div><dt>ref</dt><dd>P-771</dd></div>
+                  </dl>
+                </article>
+              </div>
+
+              <div class="plate-flows" aria-hidden="true">
+                <span class="flow"><i>reads</i><b></b></span>
+                <span class="flow"><i>guards</i><b></b></span>
+              </div>
+
+              <article class="stamp">
+                <div class="stamp-head">
+                  <span data-en="Action" data-zh="动作">Action</span>
+                  <span class="stamp-ok" data-en="Permitted" data-zh="允许">Permitted</span>
+                </div>
+                <div class="stamp-body">
+                  <div class="stamp-verb">
+                    <strong class="stamp-name">FulfillOrder</strong>
+                    <p class="stamp-when" data-en="when the order is confirmed, paid, and in stock" data-zh="当订单已确认、已付款、且库存充足时">when the order is confirmed, paid, and in stock</p>
+                  </div>
+                  <ul class="stamp-effects">
+                    <li data-en="reserves stock" data-zh="预留库存">reserves stock</li>
+                    <li data-en="ships the order" data-zh="发出订单">ships the order</li>
+                    <li data-en="posts revenue" data-zh="确认收入">posts revenue</li>
+                    <li data-en="starts the SLA clock" data-zh="启动 SLA 计时">starts the SLA clock</li>
+                  </ul>
+                </div>
+              </article>
+
+              <div class="plate-flows is-out" aria-hidden="true">
+                <span class="flow"><i>writes</i><b></b></span>
+                <span class="flow"><i>commits</i><b></b></span>
+              </div>
+
+              <div class="plate-state">
+                <article class="state-card is-result">
+                  <p class="state-name" data-en="Shipment" data-zh="发货单">Shipment</p>
+                  <dl>
+                    <div><dt>tracking</dt><dd class="is-out">S-8841</dd></div>
+                    <div><dt>carrier</dt><dd>DHL</dd></div>
+                    <div><dt>sla</dt><dd>18:00</dd></div>
+                  </dl>
+                </article>
+                <article class="state-card is-result">
+                  <p class="state-name" data-en="Ledger" data-zh="账簿">Ledger</p>
+                  <dl>
+                    <div><dt>revenue</dt><dd class="is-out">+120k</dd></div>
+                    <div><dt>period</dt><dd>2026-03</dd></div>
+                    <div><dt>currency</dt><dd>CNY</dd></div>
+                  </dl>
+                </article>
+              </div>
+            </div>
+
+            <figcaption>
+              <span data-en="A world model is a schema of state, plus the actions that move it." data-zh="世界模型 = 描述状态的 Schema，加上推动它变化的一系列 Action。">A world model is a schema of state, plus the actions that move it.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="shell hero-rail">
+        <p data-en="One shared language for the work that moves your business." data-zh="一套共同语言，描述真正推动企业的行动。">One shared language for the work that moves your business.</p>
+        <p class="rail-chain"><b>Workflows</b><i aria-hidden="true">→</i><b>Ontology</b><i aria-hidden="true">→</i><b>Applications</b></p>
+      </div>
+    </section>
+
+    <div class="part-divider is-paper">
+      <div class="shell part-divider-inner">
+        <span class="part-index" aria-hidden="true">I</span>
+        <div class="part-divider-copy">
+          <span class="part-label" data-en="Part I — The argument" data-zh="PART I — 论证">Part I — The argument</span>
+          <span class="part-sub" data-en="From a schema of state to a schema of change." data-zh="从描述状态的 Schema，到描述变化的 Schema。">From a schema of state to a schema of change.</span>
+        </div>
+        <span class="part-rule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <article class="chapter" id="state">
+      <div class="shell chapter-grid">
+        <div class="clause">
+          <span class="clause-no">01</span>
+          <span class="clause-name" data-en="State" data-zh="状态">State</span>
+        </div>
+        <div class="chapter-copy">
+          <h2 data-en="The world is a set of state variables." data-zh="世界，是一组状态变量。">The world is a set of state variables.</h2>
+          <p class="lede" data-en="In 1970, Codd's relational model gave enterprises a language for the world: relations, tuples, attributes. A table is a state variable; a database state is a snapshot of the world at one moment." data-zh="1970 年，Codd 用关系模型给了企业第一套描述世界的语言：关系、元组、属性。一张表是一个状态变量；一个数据库状态，就是世界在某一刻的快照。">In 1970, Codd's relational model gave enterprises a language for the world: relations, tuples, attributes. A table is a state variable; a database state is a snapshot of the world at one moment.</p>
+          <p data-en="A schema names every state the enterprise can hold — what the world can look like. It does not say how the world moves from one state to another." data-zh="Schema 定义了所有可能的状态，也就是「世界可以是什么样」。但它没有说，世界如何从一种状态走到另一种状态。">A schema names every state the enterprise can hold — what the world can look like. It does not say how the world moves from one state to another.</p>
+          <p class="citation">E. F. Codd, <cite>A Relational Model of Data for Large Shared Data Banks</cite>, 1970</p>
+          <blockquote data-en="A database schema tells you what the enterprise can store. It does not tell you what the enterprise can do." data-zh="数据库 Schema 告诉你企业能「存」什么，却没有告诉你企业能「做」什么。">A database schema tells you what the enterprise can store. It does not tell you what the enterprise can do.</blockquote>
+        </div>
+      </div>
+
+      <div class="shell chapter-exhibit state-plate-grid">
+        <figure class="plate ledger-plate">
+          <div class="plate-head">
+            <span class="plate-no" data-en="Relation — Project" data-zh="关系 — Project">Relation — Project</span>
+            <span class="plate-meta" data-en="State at 09:41" data-zh="09:41 的状态">State at 09:41</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger">
+              <caption class="sr-only">Project relation: four state variables and three rows.</caption>
+              <thead>
+                <tr><th scope="col">project_id</th><th scope="col">status</th><th scope="col">budget</th><th scope="col">owner</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>p_1042</td><td>executing</td><td>120k</td><td>A. Chen</td></tr>
+                <tr><td>p_1043</td><td>won</td><td>84k</td><td>M. Li</td></tr>
+                <tr><td>p_1044</td><td>closed</td><td>210k</td><td>S. Wu</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="plate-foot">
+            <code>G = Project(id, status, budget, owner)</code>
+            <span data-en="Schema" data-zh="Schema">Schema</span>
+          </div>
+        </figure>
+        <p class="exhibit-note"><span data-en="State vector" data-zh="状态向量">State vector</span><code>I = { p_1042: executing, p_1043: won, p_1044: closed }</code></p>
+      </div>
+    </article>
+
+    <article class="chapter" id="change">
+      <div class="shell chapter-grid">
+        <div class="clause">
+          <span class="clause-no">02</span>
+          <span class="clause-name" data-en="Change" data-zh="变化">Change</span>
+        </div>
+        <div class="chapter-copy">
+          <h2 data-en="But the world never stands still." data-zh="但世界从不静止。">But the world never stands still.</h2>
+          <p class="lede" data-en="States must transition, and every transition needs an action. An action is two things: when it is permitted — a guard — and how the world changes — an effect." data-zh="状态之间需要转移，而每一次转移都需要一个 Action。Action 由两部分定义：什么时候允许发生（Guard），发生后世界变成什么样（Effect）。">States must transition, and every transition needs an action. An action is two things: when it is permitted — a guard — and how the world changes — an effect.</p>
+          <p data-en="This is the schema of change — the half a database schema cannot express. Actions are the only way enterprise objects move from one state to another." data-zh="这就是 Schema of Change——数据库 Schema 缺失的另一半。Action 是企业对象从一个状态走向另一个状态的唯一方式。">This is the schema of change — the half a database schema cannot express. Actions are the only way enterprise objects move from one state to another.</p>
+        </div>
+      </div>
+
+      <div class="shell chapter-exhibit">
+        <figure class="plate transition-plate" data-motion aria-label="FulfillOrder reserves stock, ships the order and posts revenue across three systems.">
+          <div class="plate-head">
+            <span class="plate-no" data-en="The action" data-zh="动作">The action</span>
+            <button class="plate-replay" type="button" data-replay>
+              <span aria-hidden="true">↻</span>
+              <span data-en="Replay" data-zh="重播">Replay</span>
+            </button>
+          </div>
+          <div class="transition-grid">
+            <div class="transition-side">
+              <p class="side-head"><span data-en="State I" data-zh="状态 I">State I</span><b data-en="before" data-zh="之前">before</b></p>
+              <article class="object">
+                <p class="state-name" data-en="Order" data-zh="订单">Order</p>
+                <dl>
+                  <div><dt>status</dt><dd>confirmed</dd></div>
+                  <div><dt>qty</dt><dd>120</dd></div>
+                </dl>
+              </article>
+              <article class="object">
+                <p class="state-name" data-en="Inventory" data-zh="库存">Inventory</p>
+                <dl>
+                  <div><dt>available</dt><dd>120</dd></div>
+                  <div><dt>reserved</dt><dd>0</dd></div>
+                </dl>
+              </article>
+              <article class="object is-void">
+                <p class="state-name" data-en="Shipment" data-zh="发货单">Shipment</p>
+                <dl><div><dt>tracking</dt><dd>—</dd></div></dl>
+              </article>
+            </div>
+
+            <div class="transition-arrow" aria-hidden="true"><i></i><span></span></div>
+
+            <div class="stamp is-core">
+              <div class="stamp-head">
+                <span data-en="Action" data-zh="动作">Action</span>
+                <span class="stamp-ok" data-en="Applied" data-zh="已执行">Applied</span>
+              </div>
+              <div class="stamp-body">
+                <div class="stamp-verb">
+                  <strong class="stamp-name">FulfillOrder</strong>
+                  <p class="stamp-when" data-en="when the order is confirmed, paid, and in stock" data-zh="当订单已确认、已付款、且库存充足时">when the order is confirmed, paid, and in stock</p>
+                </div>
+                <ul class="stamp-effects">
+                  <li data-en="reserves stock" data-zh="预留库存">reserves stock</li>
+                  <li data-en="ships the order" data-zh="发出订单">ships the order</li>
+                  <li data-en="posts revenue" data-zh="确认收入">posts revenue</li>
+                  <li data-en="starts the SLA clock" data-zh="启动 SLA 计时">starts the SLA clock</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="transition-arrow is-second" aria-hidden="true"><i></i><span></span></div>
+
+            <div class="transition-side">
+              <p class="side-head"><span data-en="State I′" data-zh="状态 I′">State I′</span><b data-en="after" data-zh="之后">after</b></p>
+              <article class="object">
+                <p class="state-name" data-en="Order" data-zh="订单">Order</p>
+                <dl>
+                  <div class="changed"><dt>status</dt><dd>fulfilled</dd></div>
+                  <div><dt>qty</dt><dd>120</dd></div>
+                </dl>
+              </article>
+              <article class="object">
+                <p class="state-name" data-en="Inventory" data-zh="库存">Inventory</p>
+                <dl>
+                  <div class="changed"><dt>available</dt><dd>96</dd></div>
+                  <div class="changed"><dt>reserved</dt><dd>24</dd></div>
+                </dl>
+              </article>
+              <article class="object is-new">
+                <p class="state-name" data-en="Shipment" data-zh="发货单">Shipment</p>
+                <dl><div class="changed"><dt>tracking</dt><dd>S-8841</dd></div></dl>
+              </article>
+            </div>
+          </div>
+        </figure>
+        <p class="exhibit-caption" data-en="An action is the only thing that changes the state of enterprise objects." data-zh="Action 是企业对象状态发生变化的唯一方式。">An action is the only thing that changes the state of enterprise objects.</p>
+
+        <figure class="plate consequences-plate" data-motion>
+          <div class="plate-head">
+            <span class="plate-no" data-en="What an action gives you" data-zh="Action 带来什么">What an action gives you</span>
+            <span class="plate-meta" data-en="Beyond a single step" data-zh="不止一步">Beyond a single step</span>
+          </div>
+          <div class="consequences">
+            <section class="consequence">
+              <h3 data-en="Serializable" data-zh="可串行化">Serializable</h3>
+              <div class="order-row is-legal">
+                <span class="order-verdict" data-en="Legal" data-zh="合法">Legal</span>
+                <div class="order-steps"><span>PayOrder</span><i aria-hidden="true">→</i><span>FulfillOrder</span></div>
+                <p data-en="payment is captured when the order ships" data-zh="发货时，付款已经到账">payment is captured when the order ships</p>
+              </div>
+              <div class="order-row is-illegal">
+                <span class="order-verdict" data-en="Illegal" data-zh="不合法">Illegal</span>
+                <div class="order-steps"><span>FulfillOrder</span><i aria-hidden="true">→</i><span>PayOrder</span></div>
+                <p data-en="the order has already shipped" data-zh="订单已经发出">the order has already shipped</p>
+              </div>
+            </section>
+            <section class="consequence">
+              <h3 data-en="The paradigm" data-zh="范式">The paradigm</h3>
+              <ol class="paradigm">
+                <li><span data-en="State" data-zh="状态">State</span><b data-en="Row" data-zh="数据行">Row</b><p data-en="Written directly by the application." data-zh="由应用直接写入。">Written directly by the application.</p></li>
+                <li class="is-now"><span data-en="Change" data-zh="变化">Change</span><b data-en="Action" data-zh="Action">Action</b><p data-en="A guard decides what may happen." data-zh="Guard 决定什么可以发生。">A guard decides what may happen.</p></li>
+                <li class="is-next"><span data-en="Goal" data-zh="目标">Goal</span><b data-en="Intent" data-zh="意图">Intent</b><p data-en="Agents pursue goals through actions." data-zh="Agent 通过 Action 达成目标。">Agents pursue goals through actions.</p></li>
+              </ol>
+            </section>
+            <p class="consequence-foot" data-en="Every history resolves to one legal order of actions." data-zh="每一段历史，都会归约成一个合法的 Action 顺序。">Every history resolves to one legal order of actions.</p>
+            <p class="consequence-foot is-strong" data-en="The horizon is not a better database. It is an enterprise whose moves are typed and callable." data-zh="终点不是更好的数据库，而是一个每一步都带类型、可被调用的企业。">The horizon is not a better database. It is an enterprise whose moves are typed and callable.</p>
+          </div>
+          <figcaption data-en="One move is a transition. A sequence of moves is a history. A history is what an agent acts on." data-zh="一步是一次转移，一串步骤是一段历史。历史，才是 Agent 行动的对象。">One move is a transition. A sequence of moves is a history. A history is what an agent acts on.</figcaption>
+        </figure>
+
+        <blockquote class="prospect" data-en="Actions turn the enterprise from a set of tables into a space of moves: ordered, replayable, and safe enough for an agent to act in." data-zh="Action 把企业从一组表，变成一片可行动的空间：有序、可回放，安全到一个 Agent 可以真的在其中行动。">Actions turn the enterprise from a set of tables into a space of moves: ordered, replayable, and safe enough for an agent to act in.</blockquote>
+      </div>
+    </article>
+
+    <article class="chapter" id="evolution">
+      <div class="shell chapter-grid">
+        <div class="clause">
+          <span class="clause-no">03</span>
+          <span class="clause-name" data-en="The shift" data-zh="迁移">The shift</span>
+        </div>
+        <div class="chapter-copy">
+          <h2 data-en="From applications, to workflows, to agents." data-zh="从应用到 Workflow，再到 Agent。">From applications, to workflows, to agents.</h2>
+          <p class="lede" data-en="Each era changes where business logic lives — and who carries the cost of coordination. The source of truth moves from the application, to the workflow, to the validated ontology." data-zh="每一次演进，都在改变业务逻辑的栖身之处，也在转移协同的成本。真相来源从应用，迁往 Workflow，最终落到经过验证的本体。">Each era changes where business logic lives — and who carries the cost of coordination. The source of truth moves from the application, to the workflow, to the validated ontology.</p>
+        </div>
+      </div>
+
+      <div class="shell chapter-exhibit">
+        <div class="era" data-evolution>
+          <div class="era-tabs" role="tablist" aria-label="Enterprise evolution stages">
+            <button class="era-tab" type="button" role="tab" id="era-tab-apps" data-era-tab="apps" aria-selected="true" aria-controls="era-panel-apps" tabindex="0">
+              <span class="era-no" aria-hidden="true">01</span>
+              <b data-en="Application-centric" data-zh="应用为中心">Application-centric</b>
+              <small data-en="Pre-agent" data-zh="Agent 之前">Pre-agent</small>
+            </button>
+            <button class="era-tab" type="button" role="tab" id="era-tab-workflow" data-era-tab="workflow" aria-selected="false" aria-controls="era-panel-workflow" tabindex="-1">
+              <span class="era-no" aria-hidden="true">02</span>
+              <b data-en="Workflow-centric" data-zh="Workflow 为中心">Workflow-centric</b>
+              <small data-en="Transitional" data-zh="过渡阶段">Transitional</small>
+            </button>
+            <button class="era-tab" type="button" role="tab" id="era-tab-agent" data-era-tab="agent" aria-selected="false" aria-controls="era-panel-agent" tabindex="-1">
+              <span class="era-no" aria-hidden="true">03</span>
+              <b data-en="Agent-first" data-zh="Agent 优先">Agent-first</b>
+              <small data-en="Final" data-zh="最终形态">Final</small>
+            </button>
+          </div>
+
+          <div class="era-body">
+            <div class="era-panels">
+              <article class="era-panel" id="era-panel-apps" role="tabpanel" aria-labelledby="era-tab-apps" data-era-panel="apps">
+                <h3 data-en="Logic lives inside the application." data-zh="逻辑住在应用里。">Logic lives inside the application.</h3>
+                <p data-en="Business rules are hardcoded in isolated apps. Cross-department dependencies are held together by people, information exchange is expensive, and documents drift away from the real data." data-zh="业务逻辑硬编码在孤岛应用中，跨部门依赖全靠人工沟通维持，信息交换成本高，文档与真实数据持续脱节。">Business rules are hardcoded in isolated apps. Cross-department dependencies are held together by people, information exchange is expensive, and documents drift away from the real data.</p>
+                <p class="era-truth"><span data-en="Source of truth" data-zh="真相来源">Source of truth</span><b data-en="the application" data-zh="应用">the application</b></p>
+              </article>
+
+              <article class="era-panel" id="era-panel-workflow" role="tabpanel" aria-labelledby="era-tab-workflow" data-era-panel="workflow" hidden>
+                <h3 data-en="Workflows are the scaffold. Ontology is the shared view." data-zh="Workflow 是脚手架，Ontology 是共享视图。">Workflows are the scaffold. Ontology is the shared view.</h3>
+                <p data-en="Natural-language workflows act as a bootstrapping scaffold. Decades of compliance rules and business intent are sealed inside them." data-zh="自然语言 Workflow 充当过渡期的语义脚手架。企业数十年的合规红线与业务意图正封存于此。">Natural-language workflows act as a bootstrapping scaffold. Decades of compliance rules and business intent are sealed inside them.</p>
+                <p data-en="Fusing workflows with data builds and evolves an operational ontology — a global writable semantic view shared by humans and agents. It lowers coordination cost and gives agents a verifiable read/write interface." data-zh="双源融合构建并演化 Operational Ontology，使其成为人与 Agent 共享的全局可写语义视图，既显著降低跨团队协同的信息交换成本，又为智能体提供可验证的读写接口。">Fusing workflows with data builds and evolves an operational ontology — a global writable semantic view shared by humans and agents. It lowers coordination cost and gives agents a verifiable read/write interface.</p>
+                <p class="era-truth"><span data-en="Source of truth" data-zh="真相来源">Source of truth</span><b data-en="workflows + data" data-zh="Workflow 与数据的双源融合">workflows + data</b></p>
+              </article>
+
+              <article class="era-panel" id="era-panel-agent" role="tabpanel" aria-labelledby="era-tab-agent" data-era-panel="agent" hidden>
+                <h3 data-en="Workflows fade. The ontology remains." data-zh="Workflow 淡出，Ontology 留存。">Workflows fade. The ontology remains.</h3>
+                <p data-en="As agents learn to plan autonomously, rigid imperative workflows for human employees recede. The validated operational ontology remains as the enterprise's physical laws and coordination protocol, constraining goal-driven agent execution." data-zh="随着 Agent 自主规划能力成熟，面向人类员工的刚性、命令式 Workflow 控制流将逐步淡出。沉淀下来的 Operational Ontology 则作为企业永恒的「物理定律」与协同协议，持续约束 Agent 的目标驱动执行。">As agents learn to plan autonomously, rigid imperative workflows for human employees recede. The validated operational ontology remains as the enterprise's physical laws and coordination protocol, constraining goal-driven agent execution.</p>
+                <p class="era-truth"><span data-en="Source of truth" data-zh="真相来源">Source of truth</span><b data-en="the validated ontology" data-zh="经过验证的本体">the validated ontology</b></p>
+                <blockquote data-en="Workflows come first in time, and the validated ontology comes first in authority." data-zh="Workflow 在时间上先发生，经过验证的本体在权威上优先。">Workflows come first in time, and the validated ontology comes first in authority.</blockquote>
+              </article>
+            </div>
+
+            <figure class="plate stack-plate">
+              <div class="plate-head">
+                <span class="plate-no" data-en="Enterprise stack" data-zh="企业栈">Enterprise stack</span>
+                <span class="plate-meta"><i aria-hidden="true"></i><span data-era-source>Application</span></span>
+              </div>
+              <div class="stack">
+                <div class="stack-row" data-layer="people">
+                  <span class="stack-label" data-en="People" data-zh="参与方">People</span>
+                  <span class="stack-value">Human <i>·</i> Human <i>·</i> Agent</span>
+                  <span class="stack-tag" data-en="Source of truth" data-zh="真相来源">Source of truth</span>
+                </div>
+                <div class="stack-row" data-layer="systems">
+                  <span class="stack-label" data-en="Systems" data-zh="系统">Systems</span>
+                  <span class="stack-value">OMS <i>·</i> WMS <i>·</i> ERP<em data-en="hardcoded rules" data-zh="硬编码规则">hardcoded rules</em></span>
+                  <span class="stack-tag" data-en="Source of truth" data-zh="真相来源">Source of truth</span>
+                </div>
+                <div class="stack-row" data-layer="workflow">
+                  <span class="stack-label" data-en="Workflow" data-zh="Workflow">Workflow</span>
+                  <span class="stack-value">Request <i>→</i> Approve <i>→</i> Fulfill<em data-en="semantic scaffold" data-zh="语义脚手架">semantic scaffold</em></span>
+                  <span class="stack-tag" data-en="Source of truth" data-zh="真相来源">Source of truth</span>
+                </div>
+                <div class="stack-row" data-layer="ontology">
+                  <span class="stack-label" data-en="Ontology" data-zh="本体">Ontology</span>
+                  <span class="stack-value">O = (G, A)<em data-en="shared writable view" data-zh="共享可写视图">shared writable view</em></span>
+                  <span class="stack-tag" data-en="Source of truth" data-zh="真相来源">Source of truth</span>
+                </div>
+              </div>
+              <figcaption data-en="The same enterprise, read as four layers. Each era hands authority to a different one." data-zh="同一个企业，可以被读成四层。每一次演进，都把权威交给不同的一层。">The same enterprise, read as four layers. Each era hands authority to a different one.</figcaption>
+            </figure>
+          </div>
+          <p class="sr-only" data-era-live aria-live="polite"></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="chapter" id="induce">
+      <div class="shell chapter-grid">
+        <div class="clause">
+          <span class="clause-no">04</span>
+          <span class="clause-name" data-en="Induction" data-zh="归纳">Induction</span>
+        </div>
+        <div class="chapter-copy">
+          <h2 data-en="Induce an enterprise world model from workflows." data-zh="从 Workflow 归纳出企业世界模型。">Induce an enterprise world model from workflows.</h2>
+          <p class="lede" data-en="OntoMosaic induces candidate actions from workflows, grounds their guards and effects in data, and merges them by the futures they leave behind. What comes out is an ontology with both state and change." data-zh="OntoMosaic 从 Workflow 与数据中归纳候选 Action，用数据验证 Guard 与 Effect，再按「相同未来」合并它们。最终得到一张既有状态、又有动作的企业本体。">OntoMosaic induces candidate actions from workflows, grounds their guards and effects in data, and merges them by the futures they leave behind. What comes out is an ontology with both state and change.</p>
+          <p class="chapter-link"><a class="text-link" href="#induction" data-en="See how it is built" data-zh="看它是怎么构建的">See how it is built</a></p>
+        </div>
+      </div>
+
+      <div class="shell chapter-exhibit induce-grid">
+        <figure class="plate compile-plate">
+          <div class="plate-head">
+            <span class="plate-no" data-en="Plate 04 — Induction" data-zh="图版 04 — 归纳">Plate 04 — Induction</span>
+            <span class="plate-meta" data-en="3 workflows · 3 systems" data-zh="3 个 Workflow · 3 个系统">3 workflows · 3 systems</span>
+          </div>
+          <div class="compile">
+            <div class="compile-inputs">
+              <div class="compile-set">
+                <span class="compile-label" data-en="Workflows" data-zh="Workflow">Workflows</span>
+                <b>fulfillment.v2</b>
+                <b>payments.v1</b>
+                <b>returns.v1</b>
+              </div>
+              <div class="compile-set">
+                <span class="compile-label" data-en="Data sources" data-zh="数据源">Data sources</span>
+                <b>OMS</b>
+                <b>WMS</b>
+                <b>ERP</b>
+                <em data-en="70 tables · 664 columns" data-zh="70 张表 · 664 个字段">70 tables · 664 columns</em>
+              </div>
+            </div>
+            <div class="compile-drop" aria-hidden="true"></div>
+            <div class="compile-out">
+              <span class="compile-label" data-en="Ontology" data-zh="本体">Ontology</span>
+              <strong>O = (G, A)</strong>
+              <em data-en="59 entities · 29 actions · v1.0" data-zh="59 个实体 · 29 个 Action · v1.0">59 entities · 29 actions · v1.0</em>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="plate log-plate">
+          <div class="plate-head">
+            <span class="plate-no">ontomosaic / induce</span>
+            <span class="plate-meta">v1.0</span>
+          </div>
+          <ol class="log">
+            <li><b>read</b><span>workflows/fulfillment.v2 · payments.v1 · returns.v1</span></li>
+            <li><b>read</b><span>70 tables · 664 columns · 3 source systems</span></li>
+            <li><b>extract</b><span>activity "Fulfill order" → candidate action</span></li>
+            <li><b>propose</b><span>FulfillOrder(order)</span></li>
+            <li><b>map</b><span>Order.status ← oms.order.status</span></li>
+            <li><b>map</b><span>Stock.available ← wms.stock.available</span></li>
+            <li><b>guard</b><span>status = confirmed ∧ stock ≥ qty ∧ payment = captured</span></li>
+            <li><b>effect</b><span>status := fulfilled · stock -= qty · +Shipment</span></li>
+            <li><b>merge</b><span>ShipOrder ≡ FulfillOrder</span></li>
+            <li><b>split</b><span>FulfillOrder ≠ BackorderOrder (different futures)</span></li>
+            <li><b>fit</b><span>replay production history · guards + effects checked</span></li>
+            <li class="is-done"><b>✓</b><span>ontology v1.0 published · 59 entities · 29 actions</span></li>
+          </ol>
+        </figure>
+      </div>
+    </article>
+
+    <section class="demo" id="demo">
+      <div class="shell demo-head">
+        <div class="clause">
+          <span class="clause-no">05</span>
+          <span class="clause-name" data-en="Demo" data-zh="演示">Demo</span>
+        </div>
+        <div class="demo-copy">
+          <h2 data-en="See it run." data-zh="看它跑起来。">See it run.</h2>
+          <p data-en="32 seconds, from workflow language to an enterprise ontology you can query, inspect and act through." data-zh="32 秒，从工作流语言，到一张可查询、可检查、可行动的企业本体。">32 seconds, from workflow language to an enterprise ontology you can query, inspect and act through.</p>
+          <p class="chapter-link"><a class="text-link" href="#induction" data-en="How induction works" data-zh="归纳如何工作">How induction works</a></p>
+        </div>
+      </div>
+      <div class="shell">
+        <figure class="player">
+          <div class="plate-head">
+            <span class="plate-no" data-en="Product demo" data-zh="产品演示">Product demo</span>
+            <span class="plate-meta">00:32 · OntoMosaic-Enterprise</span>
+          </div>
+          <video controls playsinline preload="none" poster="enterprise-demo-poster.jpg">
+            <source src="enterprise-demo.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+    </section>
+
+    <section class="technical" id="technical">
+      <div class="part-divider">
+        <div class="shell part-divider-inner">
+          <span class="part-index" aria-hidden="true">II</span>
+          <div class="part-divider-copy">
+            <span class="part-label" data-en="Part II — Technical details" data-zh="PART II — 技术细节">Part II — Technical details</span>
+            <span class="part-sub" data-en="The machinery behind the model." data-zh="模型背后的机器。">The machinery behind the model.</span>
+          </div>
+          <nav class="part-contents" aria-label="Part II contents">
+            <a href="#induction"><span>01</span><b data-en="Pipeline" data-zh="管线">Pipeline</b></a>
+            <a href="#mapping"><span>02</span><b data-en="Grounding" data-zh="扎根">Grounding</b></a>
+            <a href="#difficulty"><span>03</span><b data-en="Hard parts" data-zh="难点">Hard parts</b></a>
+            <a href="#loop"><span>04</span><b data-en="Calibration" data-zh="校准">Calibration</b></a>
+            <a href="#write-path"><span>05</span><b data-en="Write path" data-zh="写路径">Write path</b></a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="shell tech-intro">
+        <div class="chapter-copy">
+          <h2 data-en="How the world model is built." data-zh="世界模型是怎么构建的。">How the world model is built.</h2>
+          <p class="lede" data-en="The story is the promise. This is the machinery: an induction pipeline that turns activities into guarded actions, and a grounding layer that maps every ontology element back to enterprise data." data-zh="Story 是承诺，这里是机器。归纳流程把 Activity 变成带 Guard / Effect 的 Action；Grounding 层把每一个本体元素映射回企业数据。">The story is the promise. This is the machinery: an induction pipeline that turns activities into guarded actions, and a grounding layer that maps every ontology element back to enterprise data.</p>
+        </div>
+      </div>
+
+      <section class="tech-block" id="induction">
+        <div class="shell chapter-grid tech-head">
+          <div class="clause">
+            <span class="clause-no">01</span>
+            <span class="clause-name" data-en="Pipeline" data-zh="管线">Pipeline</span>
+          </div>
+          <div class="chapter-copy">
+            <h2 data-en="From workflow language to executable actions." data-zh="从工作流语言，到可执行 Action。">From workflow language to executable actions.</h2>
+            <p data-en="Three workflows, three departments, one graph. The induction pipeline observes workflows, proposes candidate entities and actions, merges shared identities, and validates guards and effects against execution history." data-zh="三段工作流、三个部门、同一张图。归纳流程观察工作流，提出候选实体与动作，合并共享身份，再用历史执行验证 Guard 与 Effect。">Three workflows, three departments, one graph. The induction pipeline observes workflows, proposes candidate entities and actions, merges shared identities, and validates guards and effects against execution history.</p>
+            <p class="tech-hint" data-en="Click a phase or an input card to inspect each step." data-zh="点击阶段或输入卡片，查看每一步。">Click a phase or an input card to inspect each step.</p>
+          </div>
+        </div>
+
+        <div class="shell lab-mount">
+          <div class="lab" data-lab data-stage="0">
+            <div class="lab-top">
+              <span class="lab-kicker" data-en="Ontology induction / live trace" data-zh="本体归纳 / 实时轨迹">Ontology induction / live trace</span>
+              <div class="lab-top-right">
+                <span class="lab-status"><i aria-hidden="true"></i><b data-lab-status data-en="Simulating" data-zh="模拟中">Simulating</b></span>
+                <button class="lab-play" type="button" data-lab-play aria-pressed="true">
+                  <span data-lab-play-label data-en="Pause" data-zh="暂停">Pause</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lab-phases" role="group" aria-label="Ontology induction phases">
+              <span class="lab-phase is-input" data-phase-step="0"><b>01</b><span data-en="Induce from each workflow" data-zh="从每段 Workflow 归纳">Induce from each workflow</span></span>
+              <span class="lab-phase-sep" aria-hidden="true">→</span>
+              <button class="lab-phase" type="button" data-phase="3"><b>02</b><span data-en="Merge all workflows" data-zh="合并全部 Workflow">Merge all workflows</span></button>
+              <span class="lab-phase-sep" aria-hidden="true">→</span>
+              <button class="lab-phase" type="button" data-phase="4"><b>03</b><span data-en="Validate ontology" data-zh="验证本体">Validate ontology</span></button>
+              <span class="lab-phase-sep" aria-hidden="true">→</span>
+              <button class="lab-phase" type="button" data-phase="5"><b>04</b><span data-en="Publish ontology" data-zh="发布本体">Publish ontology</span></button>
+            </div>
+
+            <div class="lab-inputs">
+              <span class="lab-inputs-label" data-en="Input workflows · 03 sources" data-zh="输入 Workflow · 03 个来源">Input workflows · 03 sources</span>
+              <button class="lab-input is-active" type="button" data-input="0" aria-current="step">
+                <b>01</b>
+                <span>Fulfill order</span>
+                <small data-en="Fulfillment workflow" data-zh="发货工作流">Fulfillment workflow</small>
+                <i data-input-state data-en="Reading" data-zh="正在读取">Reading</i>
+              </button>
+              <button class="lab-input" type="button" data-input="1">
+                <b>02</b>
+                <span>Pay order</span>
+                <small data-en="Payments workflow" data-zh="付款工作流">Payments workflow</small>
+                <i data-input-state data-en="Queued" data-zh="等待归纳">Queued</i>
+              </button>
+              <button class="lab-input" type="button" data-input="2">
+                <b>03</b>
+                <span>Backorder</span>
+                <small data-en="Planning workflow" data-zh="计划工作流">Planning workflow</small>
+                <i data-input-state data-en="Queued" data-zh="等待归纳">Queued</i>
+              </button>
+            </div>
+
+            <div class="lab-body">
+              <div class="lab-source">
+                <span class="lab-label" data-lab-source-kicker data-en="Workflow task description" data-zh="Workflow 任务描述">Workflow task description</span>
+                <strong class="lab-title" data-lab-title>Fulfill order</strong>
+                <p class="lab-subtitle" data-lab-subtitle>“Stock and captured payment allow the order to leave the warehouse.”</p>
+                <div class="lab-doc">
+                  <i data-task-line="0">When an order is confirmed, the operator checks stock and payment.</i>
+                  <i data-task-line="1">Quantity must be available and payment captured before the order leaves.</i>
+                  <i data-task-line="2">Fulfilling reserves stock, ships the order, posts revenue, and starts the SLA clock.</i>
+                </div>
+                <div class="lab-extract">
+                  <span data-en="Extracted from this task" data-zh="从这段任务中抽取">Extracted from this task</span>
+                  <div class="lab-chips" data-lab-concepts><b>order</b><b>stock</b><b>payment</b></div>
+                  <div class="lab-chips is-action" data-lab-actions><b>check</b><b>reserve</b><b>ship</b><b>post</b></div>
+                </div>
+              </div>
+
+              <div class="lab-graph-wrap">
+                <div class="lab-graph-head">
+                  <span class="lab-label" data-en="Ontology graph" data-zh="本体图">Ontology graph</span>
+                  <span class="lab-graph-state" data-lab-graph-state>Draft / 01</span>
+                </div>
+                <div class="lab-graph">
+                  <svg viewBox="0 0 360 232" role="img" aria-label="Ontology graph in build">
+                    <defs>
+                      <marker id="labArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z"></path>
+                      </marker>
+                    </defs>
+                    <path class="lab-edge" d="M180 40 L70 70" marker-end="url(#labArrow)"></path>
+                    <path class="lab-edge" d="M180 40 L290 70" marker-end="url(#labArrow)"></path>
+                    <path class="lab-edge" d="M70 98 L180 130" marker-end="url(#labArrow)"></path>
+                    <path class="lab-edge" d="M290 98 L180 130" marker-end="url(#labArrow)"></path>
+                    <path class="lab-edge" d="M180 156 L180 188" marker-end="url(#labArrow)"></path>
+                    <text class="lab-edge-label" x="200" y="58">paid_by</text>
+                    <text class="lab-edge-label" x="100" y="118">reserves</text>
+                    <text class="lab-edge-label" x="230" y="118">captures</text>
+                    <text class="lab-edge-label" x="188" y="176">writes_to</text>
+                    <g class="lab-node" data-node="0"><rect x="132" y="14" width="96" height="26"></rect><text x="180" y="31" text-anchor="middle">ORDER</text></g>
+                    <g class="lab-node" data-node="1"><rect x="22" y="72" width="96" height="26"></rect><text x="70" y="89" text-anchor="middle">INVENTORY</text></g>
+                    <g class="lab-node" data-node="2"><rect x="242" y="72" width="96" height="26"></rect><text x="290" y="89" text-anchor="middle">PAYMENT</text></g>
+                    <g class="lab-node is-action" data-node="3"><rect x="132" y="132" width="96" height="26"></rect><text x="180" y="149" text-anchor="middle">FULFILL</text></g>
+                    <g class="lab-node is-system" data-node="4"><rect x="132" y="192" width="96" height="26"></rect><text x="180" y="209" text-anchor="middle">ERP</text></g>
+                  </svg>
+                </div>
+                <div class="lab-schema">
+                  <span data-en="Selected action" data-zh="选中的 Action">Selected action</span>
+                  <strong data-lab-action-title>Fulfill order</strong>
+                  <dl>
+                    <div><dt data-en="Guard" data-zh="Guard">Guard</dt><dd data-lab-guard>order.status = confirmed AND stock.available >= qty AND payment.status = captured</dd></div>
+                    <div><dt data-en="Effect" data-zh="Effect">Effect</dt><dd data-lab-effect>order.status := fulfilled; stock.reserved += qty; +Shipment</dd></div>
+                    <div><dt data-en="Writes" data-zh="写入">Writes</dt><dd data-lab-writes>FulfillOrder → Order, Inventory, Shipment</dd></div>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="lab-evidence">
+                <span class="lab-label" data-en="Evidence replay" data-zh="证据回放">Evidence replay</span>
+                <strong class="lab-title" data-en="Systems and documents" data-zh="系统与文档">Systems and documents</strong>
+                <div class="evidence-rows">
+                  <span><b>OMS</b>order.status</span>
+                  <span><b>WMS</b>stock.available</span>
+                  <span><b>OMS</b>payment.status</span>
+                  <span><b>ERP</b>ledger.revenue</span>
+                </div>
+                <div class="lab-provenance">
+                  <span data-en="Provenance" data-zh="来源">Provenance</span>
+                  <b data-lab-provenance>oms.order.status · wms.stock.available · fulfillment.v2 §Fulfill order</b>
+                </div>
+                <p class="lab-verified"><span aria-hidden="true">✓</span><span data-en="Workflow replay matches" data-zh="工作流回放一致">Workflow replay matches</span></p>
+              </div>
+            </div>
+
+            <div class="lab-foot">
+              <span class="lab-step" data-lab-step>01 / SCAN WORKFLOW</span>
+              <p class="lab-copy" data-lab-copy>Read the activity and its rule. Extract the objects, the intent, and the writes it implies.</p>
+            </div>
+            <p class="sr-only" data-lab-live aria-live="polite"></p>
+          </div>
+          <p class="lab-source-note" data-en="Running example and counts from the DataStory deployment." data-zh="运行示例与计数来自 DataStory 的部署环境。">Running example and counts from the DataStory deployment.</p>
+        </div>
+      </section>
+
+      <section class="tech-block" id="mapping">
+        <div class="shell chapter-grid tech-head">
+          <div class="clause">
+            <span class="clause-no">02</span>
+            <span class="clause-name" data-en="Grounding" data-zh="扎根">Grounding</span>
+          </div>
+          <div class="chapter-copy">
+            <h2 data-en="Every ontology element goes back to a row of data." data-zh="每一个本体元素，都能回到一行数据。">Every ontology element goes back to a row of data.</h2>
+            <p data-en="Workflows provide intent; databases provide evidence. The correspondence is not column-name matching. It is behavioral alignment: activity → action, rule → guard, delta → effect, table/column → entity/property." data-zh="Workflow 提供意图，数据库提供证据。对应关系不是列名匹配，而是行为对齐：activity → action，rule → guard，delta → effect，table / column → entity / property。">Workflows provide intent; databases provide evidence. The correspondence is not column-name matching. It is behavioral alignment: activity → action, rule → guard, delta → effect, table/column → entity/property.</p>
+          </div>
+        </div>
+
+        <div class="shell mapping-mount">
+          <div class="mapping" data-mapping>
+            <div class="mapping-head" aria-hidden="true">
+              <span data-en="Intent / evidence" data-zh="意图 / 证据">Intent / evidence</span>
+              <span data-en="Operational ontology" data-zh="运行本体">Operational ontology</span>
+              <span data-en="Data grounding" data-zh="数据扎根">Data grounding</span>
+            </div>
+            <div class="mapping-rows">
+              <button class="mapping-row" type="button" data-trace="intent" aria-pressed="false">
+                <span class="map-cell"><small data-en="Activity" data-zh="Activity">Activity</small><strong>Fulfill order</strong><em>fulfillment.v2</em></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Action" data-zh="Action">Action</small><strong>FulfillOrder</strong><em data-en="intent class" data-zh="意图类">intent class</em></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Source" data-zh="来源">Source</small><code>fulfillment.v2 / &quot;Fulfill order&quot;</code><em data-en="activity label" data-zh="Activity 名称">activity label</em></span>
+              </button>
+
+              <button class="mapping-row" type="button" data-trace="guard" aria-pressed="false">
+                <span class="map-cell"><small data-en="Rule" data-zh="规则">Rule</small><span data-en="The order is confirmed." data-zh="订单已确认。">The order is confirmed.</span></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Guard φ" data-zh="Guard φ">Guard φ</small><code>order.status = confirmed</code><em data-en="lifecycle precondition" data-zh="生命周期前置条件">lifecycle precondition</em></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Column" data-zh="字段">Column</small><code>oms.order.status</code></span>
+              </button>
+
+              <button class="mapping-row" type="button" data-trace="guard" aria-pressed="false">
+                <span class="map-cell"><small data-en="Rule" data-zh="规则">Rule</small><span data-en="Stock covers it and payment is captured." data-zh="库存充足，且付款已到账。">Stock covers it and payment is captured.</span></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Guard φ" data-zh="Guard φ">Guard φ</small><code>stock ≥ qty ∧ payment = captured</code><em data-en="depends on another action" data-zh="依赖另一个 Action">depends on another action</em></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Columns" data-zh="字段">Columns</small><code>wms.stock.available</code><code>oms.payment.status</code></span>
+              </button>
+
+              <button class="mapping-row" type="button" data-trace="effect" aria-pressed="false">
+                <span class="map-cell"><small data-en="Execution" data-zh="执行">Execution</small><span data-en="Fulfillment commits these writes." data-zh="发货动作提交这些写入。">Fulfillment commits these writes.</span></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Effect δ" data-zh="Effect δ">Effect δ</small><code>status := fulfilled · stock -= qty · +Shipment · revenue += amount</code></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Writes" data-zh="写入">Writes</small><code>oms.order.status</code><code>wms.stock.available</code><code>erp.ledger.revenue</code></span>
+              </button>
+
+              <button class="mapping-row" type="button" data-trace="ground" aria-pressed="false">
+                <span class="map-cell"><small data-en="Term" data-zh="术语">Term</small><strong>Order</strong><em data-en="workflow vocabulary" data-zh="Workflow 词汇">workflow vocabulary</em></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Entity type" data-zh="实体类型">Entity type</small><strong>Order</strong><em data-en="identity · status · qty" data-zh="身份 · 状态 · 数量">identity · status · qty</em></span>
+                <span class="map-arrow" aria-hidden="true">→</span>
+                <span class="map-cell"><small data-en="Table" data-zh="表">Table</small><code>oms.order</code><em data-en="one row = one order" data-zh="一行 = 一个订单">one row = one order</em></span>
+              </button>
+            </div>
+            <div class="map-note" aria-live="polite">
+              <p class="map-note-text" data-map-copy>Select a row to trace the mapping from workflow intent to ontology element and source data.</p>
+              <button class="map-clear" type="button" data-map-clear data-en="Clear" data-zh="清除" hidden>Clear</button>
+            </div>
+          </div>
+          <p class="mapping-footnote" data-en="Mapping is behavioral, not structural. A column match is not an action match." data-zh="映射是行为对齐，不是结构匹配。字段能对上，不代表动作能对上。">Mapping is behavioral, not structural. A column match is not an action match.</p>
+        </div>
+      </section>
+
+      <section class="tech-block" id="difficulty">
+        <div class="shell chapter-grid tech-head">
+          <div class="clause">
+            <span class="clause-no">03</span>
+            <span class="clause-name" data-en="Hard parts" data-zh="难点">Hard parts</span>
+          </div>
+          <div class="chapter-copy">
+            <h2 data-en="The hard part is not the graph. It is making actions mean something." data-zh="难的不是建图，是让动作有语义。">The hard part is not the graph. It is making actions mean something.</h2>
+            <p data-en="Entities and relations are only half the model. The semantics of an action live in the gaps between workflow intent and recorded execution." data-zh="实体与关系只是模型的一半。Action 的语义，藏在 Workflow 意图与执行记录之间的缝隙里。">Entities and relations are only half the model. The semantics of an action live in the gaps between workflow intent and recorded execution.</p>
+          </div>
+        </div>
+        <div class="shell hard-grid">
+          <article class="hard-item">
+            <span class="hard-tag">C1</span>
+            <h3 data-en="One write, two actions" data-zh="一个写入，两个动作">One write, two actions</h3>
+            <p data-en="DeliverShipment and ReturnShipment both write shipment.status = closed. The action is identified by its future, not by its delta." data-zh="DeliverShipment 与 ReturnShipment 都写入 shipment.status = closed。区分它们的是未来，而不是 delta。">DeliverShipment and ReturnShipment both write shipment.status = closed. The action is identified by its future, not by its delta.</p>
+          </article>
+          <article class="hard-item">
+            <span class="hard-tag">C2</span>
+            <h3 data-en="No single workflow states the guard" data-zh="没有一个 Workflow 说全 Guard">No single workflow states the guard</h3>
+            <p data-en="FulfillOrder relies on captured payment. PayOrder must therefore require an unfulfilled order — a guard that lives between two actions." data-zh="FulfillOrder 依赖已到账的付款，因此 PayOrder 必须要求订单尚未发货——一个只存在于两个 Action 之间的 Guard。">FulfillOrder relies on captured payment. PayOrder must therefore require an unfulfilled order — a guard that lives between two actions.</p>
+          </article>
+          <article class="hard-item">
+            <span class="hard-tag">C3</span>
+            <h3 data-en="A change never stays local" data-zh="修改从不只影响本地">A change never stays local</h3>
+            <p data-en="Adding returns changes the stock guard and FulfillOrder's effects, although returns are not part of the fulfillment workflow." data-zh="新增退货流程会改变库存 Guard 与 FulfillOrder 的 Effect，尽管退货并不属于发货工作流。">Adding returns changes the stock guard and FulfillOrder's effects, although returns are not part of the fulfillment workflow.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="tech-block" id="loop">
+        <div class="shell chapter-grid tech-head">
+          <div class="clause">
+            <span class="clause-no">04</span>
+            <span class="clause-name" data-en="Calibration" data-zh="校准">Calibration</span>
+          </div>
+          <div class="chapter-copy">
+            <h2 data-en="The model is not built once. It is calibrated continuously." data-zh="模型不是一次建成的，而是持续校准的。">The model is not built once. It is calibrated continuously.</h2>
+            <p data-en="Four operators run around a versioned ontology. Every execution leaves evidence; every revision travels through dependencies." data-zh="四个算子围绕版本化的本体循环运行。每次执行都留下证据，每次修订都沿着依赖传播。">Four operators run around a versioned ontology. Every execution leaves evidence; every revision travels through dependencies.</p>
+          </div>
+        </div>
+        <div class="shell loop-grid">
+          <article class="loop-item"><span class="loop-index" aria-hidden="true">01</span><h3 data-en="Growing" data-zh="生长">Growing</h3><p data-en="Propose fine-grained candidate entities, relations and actions from workflows and recurring delta patterns." data-zh="从 Workflow 与反复出现的 delta 模式中，提出细粒度候选实体、关系与 Action。">Propose fine-grained candidate entities, relations and actions from workflows and recurring delta patterns.</p></article>
+          <article class="loop-item"><span class="loop-index" aria-hidden="true">02</span><h3 data-en="Local merging" data-zh="局部合并">Local merging</h3><p data-en="Merge candidates that leave the same future. ShipOrder ≡ FulfillOrder." data-zh="合并留下相同未来的候选。ShipOrder ≡ FulfillOrder。">Merge candidates that leave the same future. ShipOrder ≡ FulfillOrder.</p></article>
+          <article class="loop-item"><span class="loop-index" aria-hidden="true">03</span><h3 data-en="Global adapting" data-zh="全局适配">Global adapting</h3><p data-en="Refine across departments, derive implicit guards, and surface conflicts to workflow owners." data-zh="跨部门细化，推导隐式 Guard，并把冲突交给 Workflow owner 确认。">Refine across departments, derive implicit guards, and surface conflicts to workflow owners.</p></article>
+          <article class="loop-item"><span class="loop-index" aria-hidden="true">04</span><h3 data-en="Action fitting" data-zh="动作拟合">Action fitting</h3><p data-en="Replay history, check guards and effects, and return unexplained deltas as new candidates." data-zh="重放历史，检验 Guard 与 Effect，把无法解释的 delta 作为新候选。">Replay history, check guards and effects, and return unexplained deltas as new candidates.</p></article>
+        </div>
+        <div class="shell loop-return">
+          <span aria-hidden="true">↺</span>
+          <b data-en="Continuous calibration" data-zh="持续校准">Continuous calibration</b>
+          <i aria-hidden="true"></i>
+        </div>
+      </section>
+
+      <section class="tech-closing" id="write-path">
+        <div class="shell closing-grid">
+          <div class="clause">
+            <span class="clause-no">05</span>
+            <span class="clause-name" data-en="Write path" data-zh="写路径">Write path</span>
+          </div>
+          <div class="closing-copy">
+            <h2 data-en="Agents should not write tables directly." data-zh="Agent 不应该直接写表。">Agents should not write tables directly.</h2>
+            <p data-en="Once validated, the ontology becomes the write path. Applications and agents request actions; OntoMosaic checks the guard and executes the effect across sources. Replace a system, and only the mapping from actions to source writes changes." data-zh="当本体经过验证，它就成为写路径。应用和 Agent 调用 Action；OntoMosaic 检查 Guard，跨系统执行 Effect。替换一个系统，只需要改 Action 到数据源的映射。">Once validated, the ontology becomes the write path. Applications and agents request actions; OntoMosaic checks the guard and executes the effect across sources. Replace a system, and only the mapping from actions to source writes changes.</p>
+            <div class="closing-links">
+              <a class="button" href="https://github.com/HKUSTDial/DataMosaic/issues/new" target="_blank" rel="noreferrer" data-en="Talk to us" data-zh="联系我们">Talk to us</a>
+              <a class="text-link" href="../" data-en="Back to DataMosaic" data-zh="回到 DataMosaic">Back to DataMosaic</a>
+            </div>
+            <a class="closing-story text-link" href="#story" data-en="Read the story again ↑" data-zh="回到故事 ↑">Read the story again ↑</a>
+          </div>
+
+          <figure class="plate write-plate">
+            <div class="plate-head">
+              <span class="plate-no" data-en="Write path" data-zh="写路径">Write path</span>
+              <span class="plate-meta" data-en="Audited" data-zh="已审计">Audited</span>
+            </div>
+            <div class="write-flow">
+              <div class="write-node">
+                <span data-en="Agent" data-zh="Agent">Agent</span>
+                <b>FulfillOrder</b>
+              </div>
+              <div class="write-arrow" aria-hidden="true"><i></i><span></span></div>
+              <div class="write-node is-action">
+                <span data-en="Action" data-zh="Action">Action</span>
+                <b><span data-en="guard ✓" data-zh="guard ✓">guard ✓</span><br><span data-en="effect δ" data-zh="effect δ">effect δ</span></b>
+              </div>
+              <div class="write-arrow" aria-hidden="true"><i></i><span></span></div>
+              <div class="write-systems">
+                <div class="write-node"><span>OMS</span><b>status</b></div>
+                <div class="write-node"><span>WMS</span><b>stock</b></div>
+                <div class="write-node"><span>ERP</span><b>revenue</b></div>
+              </div>
+            </div>
+            <figcaption data-en="Every execution is recorded as an action with its context." data-zh="每次执行都作为 Action 连同上下文被记录。">Every execution is recorded as an action with its context.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <span>OntoMosaic-Enterprise — DataMosaic</span>
+      <span data-en="Induce an enterprise world model from your workflows." data-zh="将你的 Workflow 归纳为企业世界模型。">Induce an enterprise world model from your workflows.</span>
+      <a href="#story" aria-label="Back to top">↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
